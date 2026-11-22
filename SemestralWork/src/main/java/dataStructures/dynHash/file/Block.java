@@ -7,7 +7,7 @@ import java.util.List;
 public class Block<T extends Record<T>> {
     private final int _blockFactor;
     private int _validCount = 0;
-    private List<T> _records;
+    private final List<T> _records;
     private final T _prototype;
 
     public Block(int blockFactor, T prototype) {
@@ -20,15 +20,11 @@ public class Block<T extends Record<T>> {
         }
     }
 
-    public int getValidCount() {
-        return this._validCount;
-    }
-    public List<T> getRecords() {
-        return this._records.subList(0, this._validCount);
-    }
+    public int getValidCount() { return this._validCount; }
+    public List<T> getRecords() { return this._records.subList(0, this._validCount); }
     public void addRecords(List<T> records) {
         if ((records.size() + this._validCount) > this._blockFactor)
-            throw new IllegalArgumentException("Too many records.");
+            throw new IllegalArgumentException("Too many records!");
 
         for (T rec : records) {
             this._records.set(this._validCount++, rec);
