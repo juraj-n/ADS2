@@ -18,7 +18,7 @@ public class DynHashFile<T extends Record<T>> {
     private final T _prototype;
     private final int _blockFactor;
     private int _blockCount = 0;
-    private LinkedList<Integer> _freeBlocks = new LinkedList<>();
+    private final LinkedList<Integer> _freeBlocks = new LinkedList<>();
 
     public DynHashFile(int blockFactor, String fileName, T prototype) {
         this._blockFactor = blockFactor;
@@ -269,7 +269,6 @@ public class DynHashFile<T extends Record<T>> {
         leftSon.setParent(internal);
         rightSon.setParent(internal);
 
-        // Replace external with new internal node
         this.replaceNode(external, internal);
 
         return internal;
