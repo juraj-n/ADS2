@@ -4,9 +4,7 @@ import dataStructures.dynHash.indexTrie.ExternalNode;
 import dataStructures.dynHash.indexTrie.IndexNode;
 import dataStructures.dynHash.indexTrie.InternalNode;
 
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.io.RandomAccessFile;
+import java.io.*;
 import java.util.ArrayList;
 import java.util.BitSet;
 import java.util.LinkedList;
@@ -15,31 +13,152 @@ import java.util.List;
 public class DynHashFile<T extends Record<T>> {
     private IndexNode<T> _root;
     private RandomAccessFile _file;
+    private final String _fileName;
     private final T _prototype;
-    private final int _blockFactor;
+    private int _blockFactor;
     private int _blockCount = 0;
-    private final LinkedList<Integer> _freeBlocks = new LinkedList<>();
+    private LinkedList<Integer> _freeBlocks = new LinkedList<>();
 
     public DynHashFile(int blockFactor, String fileName, T prototype) {
+        this._fileName = fileName;
         this._blockFactor = blockFactor;
         this._prototype = prototype;
 
         this._root = new ExternalNode<>();
+    }
+
+    public void open() {
+        File meta = new File(this._fileName + ".meta");
+        File data = new File(this._fileName + ".data");
+
         try {
-            this._file = new RandomAccessFile(fileName + ".data", "rw");
-            this._file.setLength(0); // Overwrites existing files!
+            this._file = new RandomAccessFile(data, "rw");
+
+            if (meta.exists() && data.exists()) {
+                this.loadFromMetadata(meta);
+            } else {
+                this._file.setLength(0);
+                meta.delete();
+                this._root = new ExternalNode<>();
+                this._blockCount = 0;
+                this._freeBlocks = new LinkedList<>();
+            }
         } catch (IOException ioex) {
-            throw new IllegalStateException("Error creating dynamic hash file! ", ioex);
+            throw new IllegalStateException("Error opening file! ", ioex);
+        }
+    }
+    private void loadFromMetadata(File metadata) {
+        try (BufferedReader br = new BufferedReader(new FileReader(metadata))) {
+            int blockFactor = Integer.parseInt(br.readLine());
+            int blockCount = Integer.parseInt(br.readLine());
+
+            int freeCount = Integer.parseInt(br.readLine());
+            LinkedList<Integer> freeBlocks = new LinkedList<>();
+            for (int i = 0; i < freeCount; i++)
+                freeBlocks.add(Integer.parseInt(br.readLine()));
+
+            IndexNode<T> root = null;
+            String line;
+            while ((line = br.readLine()) != null) {
+                String[] parts = line.split(" ");
+                String path = parts[0];
+
+                ExternalNode<T> external = new ExternalNode<>();
+                external.setBlockIndex(Integer.parseInt(parts[1]));
+                external.setCount(Integer.parseInt(parts[2]));
+
+                if (path.equals("-")) {
+                    root = external;
+                    break;
+                }
+                if (root == null)
+                    root = new InternalNode<>();
+
+                InternalNode<T> current = (InternalNode<T>) root;
+                for (int i = 0; i < path.length(); i++) {
+                    boolean goRight = path.charAt(i) == '1';
+                    boolean lastBit = i == path.length() - 1;
+
+                    IndexNode<T> next;
+                    if (lastBit) {
+                        next = external;
+                    } else {
+                        next = goRight ? current.getRightSon() : current.getLeftSon();
+                        if (next == null)
+                            next = new InternalNode<>();
+                    }
+
+                    next.setParent(current);
+                    if (goRight)
+                        current.setRightSon(next);
+                    else
+                        current.setLeftSon(next);
+
+                    if (!lastBit)
+                        current = (InternalNode<T>) next;
+                }
+            }
+
+            this._blockFactor = blockFactor;
+            this._blockCount = blockCount;
+            this._freeBlocks = freeBlocks;
+            this._root = root;
+        } catch (IOException ioex) {
+            throw new IllegalStateException("Error reading metadata! ", ioex);
         }
     }
 
     public void close() {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(this._fileName + ".meta"))) {
+            bw.write(this._blockFactor + "\n");
+            bw.write(this._blockCount + "\n");
+
+            bw.write(this._freeBlocks.size() + "\n");
+            for (int index : this._freeBlocks) {
+                bw.write(index + "\n");
+            }
+
+            this.writeIndexTrie(bw);
+        } catch (IOException ioex) {
+            throw new IllegalStateException("Error writing metadata file! ", ioex);
+        }
+
         try {
             this._file.close();
         } catch (IOException ioex) {
             System.out.println(ioex.getMessage());
         }
     }
+    private void writeIndexTrie(BufferedWriter bw) throws IOException {
+        LinkedList<IndexNode<T>> nodeStack = new LinkedList<>();
+        LinkedList<String> pathStack = new LinkedList<>();
+
+        nodeStack.push(this._root);
+        pathStack.push("");
+
+        while (!nodeStack.isEmpty()) {
+            IndexNode<T> node = nodeStack.pop();
+            String path = pathStack.pop();
+
+            if (node instanceof InternalNode<T> internal) {
+                if (internal.getRightSon() != null) {
+                    nodeStack.push(internal.getRightSon());
+                    pathStack.push(path + "1");
+                }
+                if (internal.getLeftSon() != null) {
+                    nodeStack.push(internal.getRightSon());
+                    pathStack.push(path + "0");
+                }
+            }
+            if (node instanceof ExternalNode<T> external) {
+                bw.write((path.isEmpty() ? "-" : path)
+                        + " " + external.getBlockIndex()
+                        + " " + external.getCount()
+                        + "\n");
+            }
+        }
+    }
+
     public void printFile() {
         for (int i = 0; i < this._blockCount; i++) {
             if (this._freeBlocks.contains(i))
@@ -53,6 +172,7 @@ public class DynHashFile<T extends Record<T>> {
             System.out.println("________________");
         }
     }
+
 
     public boolean insert(T record) {
         BitSet hash = record.getHash();

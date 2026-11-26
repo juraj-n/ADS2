@@ -30,11 +30,6 @@ public class Block<T extends Record<T>> {
             this._records.set(this._validCount++, rec);
         }
     }
-    public void removeRecord(T record) {
-        this._records.remove(record);
-        this._validCount--;
-        this._records.add(this._prototype.createClass());
-    }
     public byte[] toBytes() {
         ByteArrayOutputStream byteStream = new ByteArrayOutputStream();
         DataOutputStream outStream = new DataOutputStream(byteStream);
