@@ -30,11 +30,12 @@ public class DynHashFile<T extends Record<T>> {
     public void open() {
         File meta = new File(this._fileName + ".meta");
         File data = new File(this._fileName + ".data");
+        boolean filesExist = meta.exists() && data.exists();
 
         try {
             this._file = new RandomAccessFile(data, "rw");
 
-            if (meta.exists() && data.exists()) {
+            if (filesExist) {
                 this.loadFromMetadata(meta);
             } else {
                 this._file.setLength(0);
@@ -125,6 +126,7 @@ public class DynHashFile<T extends Record<T>> {
 
         try {
             this._file.close();
+            this._file = null;
         } catch (IOException ioex) {
             System.out.println(ioex.getMessage());
         }
@@ -146,7 +148,7 @@ public class DynHashFile<T extends Record<T>> {
                     pathStack.push(path + "1");
                 }
                 if (internal.getLeftSon() != null) {
-                    nodeStack.push(internal.getRightSon());
+                    nodeStack.push(internal.getLeftSon());
                     pathStack.push(path + "0");
                 }
             }

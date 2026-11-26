@@ -29,6 +29,8 @@ public class RandomTest {
     }
     @Test
     public void testInsertFindDelete() {
+        this.dynHashFile.open();
+
         int insertCount = 0;
         int findCount = 0;
         int deleteCount = 0;
@@ -48,6 +50,9 @@ public class RandomTest {
                 this.deleteRandomKey(this.dynHashFile, inserted);
             }
         }
+
+        this.dynHashFile.printFile();
+        this.dynHashFile.close();
 
         System.out.println("[INSERT] " + insertCount);
         System.out.println("[ FIND ] " + findCount);
