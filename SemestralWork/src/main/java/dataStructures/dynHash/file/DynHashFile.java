@@ -26,9 +26,10 @@ public class DynHashFile<T extends Record<T>> {
 
         this._root = new ExternalNode<>();
         try {
-            this._file = new RandomAccessFile(fileName, "rw");
-        } catch (FileNotFoundException fnfex) {
-            System.out.println(fnfex.getMessage());
+            this._file = new RandomAccessFile(fileName + ".data", "rw");
+            this._file.setLength(0); // Overwrites existing files!
+        } catch (IOException ioex) {
+            throw new IllegalStateException("Error creating dynamic hash file! ", ioex);
         }
     }
 

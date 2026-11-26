@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class RandomTest {
     private final long seed = System.nanoTime();
     private final Random generator = new Random(this.seed);
-    private final DynHashFile<TestRecord> dynHashFile = new DynHashFile<>(TestConstants.BLOCK_FACTOR, "file.bin", new TestRecord());
+    private final DynHashFile<TestRecord> dynHashFile = new DynHashFile<>(TestConstants.BLOCK_FACTOR, "file", new TestRecord());
 
     @BeforeEach
     public void consolePrint() {

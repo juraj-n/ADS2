@@ -6,7 +6,7 @@ public class Main {
     public static void main(String[] args) {
         int blockFactor = 4;
 
-        DynHashFile<Rec> file = new DynHashFile<>(blockFactor, "file.bin", new Rec(-1, ""));
+        DynHashFile<Rec> file = new DynHashFile<>(blockFactor, "file", new Rec(-1, ""));
 
         file.printFile();
 
