@@ -19,6 +19,9 @@ public class Main {
         System.out.println("Found: ");
         found.print();
 
+        file.delete(ins);
+        file.printFile();
+
         file.close();
     }
 }

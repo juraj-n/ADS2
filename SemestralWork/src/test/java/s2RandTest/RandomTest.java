@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class RandomTest {
@@ -27,23 +28,29 @@ public class RandomTest {
         System.out.println("************************");
     }
     @Test
-    public void testInsertFind() {
+    public void testInsertFindDelete() {
         int insertCount = 0;
         int findCount = 0;
+        int deleteCount = 0;
 
         List<TestRecord> inserted = new ArrayList<>();
         for (int i = 0; i < TestConstants.NUMBER_OF_OPERATIONS; i++) {
-            if (generator.nextDouble(100) < 50) {
+            double prob = generator.nextDouble(100);
+            if (prob < 33.3) {
                 insertCount++;
                 this.insertRandomKeys(this.dynHashFile, inserted);
-            } else {
+            } else if (prob < 66.6) {
                 findCount++;
                 this.findRandomKeys(this.dynHashFile, inserted);
+            } else {
+                deleteCount++;
+                this.deleteRandomKey(this.dynHashFile, inserted);
             }
         }
 
-        System.out.println("[INSERTED] " + insertCount);
-        System.out.println("[  FIND  ] " + findCount);
+        System.out.println("[INSERT] " + insertCount);
+        System.out.println("[ FIND ] " + findCount);
+        System.out.println("[DELETE] " + deleteCount);
     }
 
     private void insertRandomKeys(DynHashFile<TestRecord> file, List<TestRecord> inserted) {
@@ -63,6 +70,17 @@ public class RandomTest {
             TestRecord found = file.find(expected);
 
             assertTrue(found.isEqualTo(expected), "Found is not equal to expected!");
+        }
+    }
+    private void deleteRandomKey(DynHashFile<TestRecord> file, List<TestRecord> inserted) {
+        if (!inserted.isEmpty()) {
+            TestRecord toDelete = inserted.get(generator.nextInt(inserted.size()));
+            if (file.delete(toDelete))
+                inserted.remove(toDelete);
+
+            TestRecord found = file.find(toDelete);
+
+            assertNull(found, "Deleted has been found!");
         }
     }
 }

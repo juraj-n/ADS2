@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.io.RandomAccessFile;
 import java.util.ArrayList;
 import java.util.BitSet;
+import java.util.LinkedList;
 import java.util.List;
 
 public class DynHashFile<T extends Record<T>> {
@@ -17,6 +18,7 @@ public class DynHashFile<T extends Record<T>> {
     private final T _prototype;
     private final int _blockFactor;
     private int _blockCount = 0;
+    private LinkedList<Integer> _freeBlocks = new LinkedList<>();
 
     public DynHashFile(int blockFactor, String fileName, T prototype) {
         this._blockFactor = blockFactor;
@@ -39,6 +41,9 @@ public class DynHashFile<T extends Record<T>> {
     }
     public void printFile() {
         for (int i = 0; i < this._blockCount; i++) {
+            if (this._freeBlocks.contains(i))
+                continue;
+
             Block<T> block = this.readBlock(i);
             System.out.println("Block [" + i + "] (" + block.getValidCount() + "/" + this._blockFactor + ")");
 
@@ -62,9 +67,10 @@ public class DynHashFile<T extends Record<T>> {
 
         // External does not point to block
         if (external.getBlockIndex() == -1) {
-            this.writeBlock(this._blockCount, List.of(record));
+            int blockIndex = this.allocateBlock();
+            this.writeBlock(blockIndex, List.of(record));
             external.addCount();
-            external.setBlockIndex(this._blockCount++);
+            external.setBlockIndex(blockIndex);
 
             return true;
         }
@@ -110,7 +116,7 @@ public class DynHashFile<T extends Record<T>> {
             }
 
             leftSon.setBlockIndex(oldBlockIndex);
-            rightSon.setBlockIndex(this._blockCount++);
+            rightSon.setBlockIndex(this.allocateBlock());
 
             leftSon.setCount(leftRecords.size());
             rightSon.setCount(rightRecords.size());
@@ -146,6 +152,84 @@ public class DynHashFile<T extends Record<T>> {
 
         return null;
     }
+    public boolean delete(T record) {
+        BitSet hash = record.getHash();
+
+        IndexNode<T> current = this._root;
+        int depth = 0;
+
+        while (current instanceof InternalNode<T> internal) {
+            current = hash.get(depth) ? internal.getRightSon() : internal.getLeftSon();
+            depth++;
+        }
+        ExternalNode<T> extrenal = (ExternalNode<T>) current;
+
+        if (extrenal.getBlockIndex() == -1)
+            return false;
+
+        Block<T> deletingBlock = this.readBlock(extrenal.getBlockIndex());
+
+        List<T> records = new ArrayList<>(deletingBlock.getRecords());
+        if(!records.removeIf(r -> r.isEqualTo(record)))
+            return false;
+
+        ExternalNode<T> node = extrenal;
+        int blockIndex = node.getBlockIndex();
+        while (node.getParent() != null) {
+            InternalNode<T> parent = node.getParent();
+            IndexNode<T> siblingHelper = parent.getLeftSon() == node ? parent.getRightSon() : parent.getLeftSon();
+
+            if (!(siblingHelper instanceof ExternalNode<T> sibling))
+                break;
+            if (records.size() + sibling.getCount() > this._blockFactor)
+                break;
+
+            if (sibling.getBlockIndex() != -1) {
+                records.addAll(this.readBlock(sibling.getBlockIndex()).getRecords());
+                this.freeBlock(sibling.getBlockIndex());
+            }
+
+            ExternalNode<T> merged = new ExternalNode<>();
+            this.replaceNode(parent, merged);
+            node = merged;
+        }
+
+        if (records.isEmpty()) {
+            this.freeBlock(blockIndex);
+            node.setBlockIndex(-1);
+            node.setCount(0);
+        } else {
+            this.writeBlock(blockIndex, records);
+            node.setBlockIndex(blockIndex);
+            node.setCount(records.size());
+        }
+
+        return true;
+    }
+
+
+    private int allocateBlock() {
+        if (this._freeBlocks.isEmpty())
+            return this._blockCount++;
+        else
+            return this._freeBlocks.pop();
+    }
+    private void freeBlock(int index) {
+        this._freeBlocks.push(index);
+
+        Integer lastBlockIndex = this._blockCount - 1;
+        while (this._freeBlocks.contains(lastBlockIndex)) {
+            this._freeBlocks.remove(lastBlockIndex);
+            this._blockCount--;
+            lastBlockIndex = this._blockCount - 1;
+        }
+        try {
+            this._file.setLength((long) this._blockCount * new Block<>(this._blockFactor, this._prototype).getSize());
+        } catch (IOException ioex) {
+            throw new IllegalStateException("Error shrinking file! ", ioex);
+        }
+    }
+
 
     private void writeBlock(int index, List<T> records) {
         Block<T> block = new Block<>(this._blockFactor, this._prototype);
@@ -174,6 +258,7 @@ public class DynHashFile<T extends Record<T>> {
         return block;
     }
 
+
     private InternalNode<T> externalToInternal(ExternalNode<T> external) {
         InternalNode<T> internal = new InternalNode<>();
         ExternalNode<T> leftSon = new ExternalNode<>();
@@ -185,15 +270,19 @@ public class DynHashFile<T extends Record<T>> {
         rightSon.setParent(internal);
 
         // Replace external with new internal node
-        InternalNode<T> parent = external.getParent();
-        if (parent == null) {
-            this._root = internal;
-        } else if (parent.getLeftSon() == external) {
-            parent.setLeftSon(internal);
-        } else {
-            parent.setRightSon(internal);
-        }
+        this.replaceNode(external, internal);
 
         return internal;
+    }
+    private void replaceNode(IndexNode<T> oldNode, IndexNode<T> newNode) {
+        InternalNode<T> parent = oldNode.getParent();
+        newNode.setParent(parent);
+        if (parent == null) {
+            this._root = newNode;
+        } else if (parent.getLeftSon() == oldNode) {
+            parent.setLeftSon(newNode);
+        } else {
+            parent.setRightSon(newNode);
+        }
     }
 }
