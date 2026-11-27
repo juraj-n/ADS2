@@ -1,7 +1,6 @@
 package poiApp.view.views;
 
 import poiApp.model.PoiDto;
-import poiApp.view.dialogs.FormDialog;
 
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -9,17 +8,12 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.function.Consumer;
 
-/**
- * Class represents the main view of the application displaying top bar with action buttons and scrollable mainbar with list of PoiDtos.
- *
- * @author Juraj Nižnanský
- * */
 public class MainView {
     private final JPanel view = new JPanel(new BorderLayout());
-    private JPanel mainbar, topbar;
-    private JPanel poiPanel;
-    private JButton generate, showAll, save;
-    private JButton searchPos, searchRadius, createNew, searchName;
+    private final JPanel mainbar, topbar;
+    private final JPanel poiPanel;
+    private JButton searchPosBtn, createNewBtn, searchIdBtn, deleteIdBtn;
+    private JButton printFileBtn, generateBtn, saveCsvBtn, saveAndExitBtn;
 
     public MainView() {
         this.mainbar = new JPanel(new BorderLayout());
@@ -35,30 +29,34 @@ public class MainView {
         this.view.add(this.topbar, BorderLayout.NORTH);
 
         this.mainbarSetUp();
-        this.sidebarSetUp();
+        this.topbarSetUp();
     }
 
     public JPanel getView() {
         return this.view;
     }
-    private void sidebarSetUp() {
-        this.generate = new JButton("Generovať");
-        this.showAll = new JButton("Všetky");
-        this.save = new JButton("Uložiť");
+    private void topbarSetUp() {
+        this.searchPosBtn = new JButton("Hľadať Pozíciu");
+        this.createNewBtn = new JButton("Vytvoriť POI");
+        this.searchIdBtn = new JButton("Hľadať ID");
+        this.deleteIdBtn = new JButton("Odstrániť ID");
 
-        this.searchPos = new JButton("Hľadať Pozíciu");
-        this.searchRadius = new JButton("Hľadať Okolie");
-        this.createNew = new JButton("Vytvoriť POI");
-        this.searchName = new JButton("Hľadať Názov");
+        this.printFileBtn = new JButton("Vypísať Súbor");
+        this.generateBtn = new JButton("Generovať");
+        this.saveCsvBtn = new JButton("Uložiť CSV");
+        this.saveAndExitBtn = new JButton("Uložiť a Ukončiť");
+
 
         JPanel btns = new JPanel(new GridLayout(1, 7, 5, 5));
-        btns.add(this.searchPos);
-        btns.add(this.searchRadius);
-        btns.add(this.createNew);
-        btns.add(this.searchName);
-        btns.add(this.showAll);
-        btns.add(this.generate);
-        btns.add(this.save);
+        btns.add(this.searchPosBtn);
+        btns.add(this.createNewBtn);
+        btns.add(this.searchIdBtn);
+        btns.add(this.deleteIdBtn);
+
+        btns.add(this.printFileBtn);
+        btns.add(this.generateBtn);
+        btns.add(this.saveCsvBtn);
+        btns.add(this.saveAndExitBtn);
         btns.setPreferredSize(new Dimension(Integer.MAX_VALUE, 50));
 
         this.topbar.add(btns);
@@ -68,13 +66,8 @@ public class MainView {
 
         this.mainbar.add(scrollPane);
     }
-    /**
-     * Displays current PoiDtos in mainbar after action is performed in presenter.
-     *
-     * @param pois list of PoiDtos to be displayed.
-     * @param onDeleteBtn Consumer functional interface to provide action listener for delete button from presenter.
-     * @param onEditBtn Consumer functional interface to provide action listener for edit button from presenter.
-     * */
+
+
     public void setPois(List<PoiDto> pois, Consumer<PoiDto> onDeleteBtn, Consumer<PoiDto> onEditBtn) {
         this.poiPanel.removeAll();
         DateTimeFormatter format = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm:ss");
@@ -140,25 +133,12 @@ public class MainView {
     }
 
 
-    public JButton getGenerateBtn() {
-        return this.generate;
-    }
-    public JButton getShowAllBtn() {
-        return this.showAll;
-    }
-    public JButton getSaveBtn() {
-        return this.save;
-    }
-    public JButton getSearchPosBtn() {
-        return this.searchPos;
-    }
-    public JButton getSearchRadiusBtn() {
-        return this.searchRadius;
-    }
-    public JButton getCreateBtn() {
-        return this.createNew;
-    }
-    public JButton getSearchNameBtn() {
-        return this.searchName;
-    }
+    public JButton getSearchPosBtn() { return this.searchPosBtn; }
+    public JButton getCreateNewBtn() { return this.createNewBtn; }
+    public JButton getSearchIdBtn() { return this.searchIdBtn; }
+    public JButton getDeleteIdBtn() { return this.deleteIdBtn; }
+    public JButton getPrintFileBtn() { return this.printFileBtn; }
+    public JButton getGenerateBtn() { return this.generateBtn; }
+    public JButton getSaveCsvBtn() { return this.saveCsvBtn; }
+    public JButton getSaveAndExitBtn() { return this.saveAndExitBtn; }
 }

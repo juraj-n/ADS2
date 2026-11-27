@@ -5,151 +5,20 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="4529ee42-7d5e-4ede-862b-eb166385f614" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/poiApp/view/dialogs/IdDialog.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/Quadtree-1.0.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/geo-assist-1.0.4.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/kd-tree-0.2-SNAPSHOT.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/quadtree-0.1.0.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/repo/local/geo-assist/1.0.4/_remote.repositories" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/repo/local/geo-assist/1.0.4/geo-assist-1.0.4.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/repo/local/geo-assist/1.0.4/geo-assist-1.0.4.pom" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/repo/local/geo-assist/maven-metadata-local.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/repo/local/kd-tree/0.2/_remote.repositories" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/repo/local/kd-tree/0.2/kd-tree-0.2.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/repo/local/kd-tree/0.2/kd-tree-0.2.pom" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/repo/local/kd-tree/maven-metadata-local.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/repo/local/metaloom-quadtree/0.1.0/_remote.repositories" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/repo/local/metaloom-quadtree/0.1.0/metaloom-quadtree-0.1.0.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/repo/local/metaloom-quadtree/0.1.0/metaloom-quadtree-0.1.0.pom" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/repo/local/metaloom-quadtree/maven-metadata-local.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/repo/local/quadtree/1.0/_remote.repositories" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/repo/local/quadtree/1.0/quadtree-1.0.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/repo/local/quadtree/1.0/quadtree-1.0.pom" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/repo/local/quadtree/maven-metadata-local.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/repo/local/tinspin-indexes/2.1.6/_remote.repositories" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/repo/local/tinspin-indexes/2.1.6/tinspin-indexes-2.1.6.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/repo/local/tinspin-indexes/2.1.6/tinspin-indexes-2.1.6.pom" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/repo/local/tinspin-indexes/maven-metadata-local.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/tinspin-indexes-2.1.6-SNAPSHOT.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dataStructures/common/Comparable.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dataStructures/common/QuadKey.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dataStructures/dynHash/file/Block.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dynamicHashFile/file/Block.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dataStructures/dynHash/file/DynHashFile.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dynamicHashFile/file/DynHashFile.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dataStructures/dynHash/file/Record.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dynamicHashFile/file/Record.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dataStructures/dynHash/indexTrie/ExternalNode.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dynamicHashFile/indexTrie/ExternalNode.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dataStructures/dynHash/indexTrie/IndexNode.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dynamicHashFile/indexTrie/IndexNode.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dataStructures/dynHash/indexTrie/InternalNode.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dynamicHashFile/indexTrie/InternalNode.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dataStructures/dynHash/test/Main.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dataStructures/dynHash/test/Rec.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dataStructures/tree/kdTree/KDNode.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dataStructures/tree/kdTree/KDTree.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dataStructures/tree/quadKDTree/QuadKDNode.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dataStructures/tree/quadKDTree/QuadKDTree.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dataStructures/tree/quadTree/QuadItem.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dataStructures/tree/quadTree/QuadNode.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dataStructures/tree/quadTree/QuadTree.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/poiApp/model/Poi.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/poiApp/model/Poi.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/poiApp/model/PoiCoordinate.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/poiApp/model/PoiDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/poiApp/model/PoiDto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/poiApp/model/PoiModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/poiApp/model/PoiModel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/poiApp/model/adapter/KDTreeAdapter.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/poiApp/model/adapter/QuadKDTreeAdapter.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/poiApp/model/adapter/QuadTreeAdapter.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/poiApp/model/adapter/TreeAdapter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/S1T2/slovakia_nodes.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/S1T2/testovacie_oblasti.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/poiApp/AppConstants.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/poiApp/AppConstants.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/poiApp/presenter/MainPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/poiApp/presenter/MainPresenter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/poiApp/presenter/PoiAppNavigator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/poiApp/presenter/PoiAppNavigator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/poiApp/presenter/PoiMiscMethods.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/poiApp/presenter/PoiMiscMethods.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/poiApp/presenter/SelectFilePresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/poiApp/presenter/SelectFilePresenter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/poiApp/presenter/SelectTreePresenter.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/poiApp/view/dialogs/CreateOrEditPoiDialog.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/poiApp/view/dialogs/CreateOrEditPoiDialog.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/poiApp/view/dialogs/SearchNameDialog.java" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/poiApp/view/views/MainView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/poiApp/view/views/MainView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/s1t2/StructuresTestWithData.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/s1t2/loadData/SvkDouble.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/s1t2/loadData/SvkNode.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/s1t2/loadData/SvkNodeReader.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/s1t2/loadData/SvkNodesArea.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/s1t2/myTrees/TesterKDT.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/s1t2/myTrees/TesterQKDT.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/s1t2/myTrees/TesterQT.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/s1t2/otherTrees/kd/TesterGeoassistKD.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/s1t2/otherTrees/kd/TesterOschrenkKD.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/s1t2/otherTrees/kd/TesterTzaeschkeKD.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/s1t2/otherTrees/qt/TesterJotschiQT.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/s1t2/otherTrees/qt/TesterTzaeschkeQT.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/s1t2/otherTrees/qt/TesterVarunpantQT.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/misc/TestRecord.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/misc/TestRecord.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/s2RandTest/RandomTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/s2RandTest/RandomTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/dataStructures/common/Comparable.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/dataStructures/common/QuadKey.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/dataStructures/dynHash/file/Block.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/dataStructures/dynHash/file/DynHashFile.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/dataStructures/dynHash/file/Record.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/dataStructures/dynHash/indexTrie/ExternalNode.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/dataStructures/dynHash/indexTrie/IndexNode.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/dataStructures/dynHash/indexTrie/InternalNode.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/dataStructures/dynHash/test/Main.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/dataStructures/dynHash/test/Rec.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/dataStructures/tree/kdTree/KDNode.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/dataStructures/tree/kdTree/KDTree.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/dataStructures/tree/quadKDTree/QuadKDNode.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/dataStructures/tree/quadKDTree/QuadKDTree.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/dataStructures/tree/quadTree/QuadItem.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/dataStructures/tree/quadTree/QuadNode.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/dataStructures/tree/quadTree/QuadTree.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/Main.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/model/Poi.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/poiApp/model/Poi.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/model/PoiCoordinate.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/model/PoiDto.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/poiApp/model/PoiDto.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/model/PoiModel.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/poiApp/model/PoiModel.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/model/adapter/KDTreeAdapter.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/model/adapter/QuadKDTreeAdapter.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/model/adapter/QuadTreeAdapter.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/model/adapter/TreeAdapter.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/presenter/MainPresenter.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/presenter/PoiAppNavigator.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/presenter/PoiMiscMethods.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/poiApp/presenter/PoiMiscMethods.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/presenter/SelectFilePresenter.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/presenter/SelectTreePresenter.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/view/dialogs/CreateOrEditPoiDialog.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/poiApp/view/dialogs/CreateOrEditPoiDialog.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/view/dialogs/GenerateDialog.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/view/dialogs/SaveDialog.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/view/dialogs/SearchNameDialog.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/view/dialogs/SearchPosDialog.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/view/dialogs/SearchRadiusDialog.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/view/views/MainView.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/view/views/SelectFileView.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/s1t2/StructuresTestWithData.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/s1t2/loadData/SvkDouble.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/s1t2/loadData/SvkNode.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/s1t2/loadData/SvkNodeReader.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/s1t2/loadData/SvkNodesArea.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/s1t2/myTrees/TesterKDT.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/s1t2/myTrees/TesterQKDT.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/s1t2/myTrees/TesterQT.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/s1t2/otherTrees/kd/TesterGeoassistKD.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/s1t2/otherTrees/kd/TesterOschrenkKD.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/s1t2/otherTrees/kd/TesterTzaeschkeKD.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/s1t2/otherTrees/qt/TesterJotschiQT.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/s1t2/otherTrees/qt/TesterTzaeschkeQT.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/s1t2/otherTrees/qt/TesterVarunpantQT.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/test-classes/misc/TestConstants.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/test-classes/misc/TestDouble.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/test-classes/misc/TestItem.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/test-classes/misc/TestRecord.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/test-classes/s1RandTest/RandomTest.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/test-classes/s1RandTest/adapter/TreeAdapter.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/test-classes/s1RandTest/adapter/myAdapter/KDTreeAdapter.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/test-classes/s1RandTest/adapter/myAdapter/QuadKDTreeAdapter.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/test-classes/s1RandTest/adapter/myAdapter/QuadTreeAdapter.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/test-classes/s1RandTest/adapter/s1t2Adapter/GeoassistKDAdapter.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/test-classes/s1RandTest/adapter/s1t2Adapter/OschrenkKDAdapter.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/test-classes/s1RandTest/adapter/s1t2Adapter/TzaeschkeKDAdapter.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/test-classes/s1RandTest/adapter/s1t2Adapter/TzaeschkeQuadAdapter.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/test-classes/s1RandTest/adapter/s1t2Adapter/VarunpantQuadAdapter.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/test-classes/s2RandTest/RandomTest.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/poiApp/view/views/SelectFileView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/poiApp/view/views/SelectFileView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/poiApp/view/views/SelectTreeView.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/presenter/MainPresenter.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/poiApp/presenter/MainPresenter.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/presenter/SelectFilePresenter.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/poiApp/presenter/SelectFilePresenter.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/view/views/MainView.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/poiApp/view/views/MainView.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/view/views/SelectFileView.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/poiApp/view/views/SelectFileView.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/view/views/SelectTreeView.class" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -188,6 +57,7 @@
   "keyToString": {
     "Application.Main.executor": "Run",
     "Application.StructuresTestWithData.executor": "Debug",
+    "Application.TestMain.executor": "Run",
     "Application.dataStructures.dynHash.test.Main.executor": "Run",
     "Application.poiApp.Main.executor": "Run",
     "JUnit.KDTreeTest.executor": "Run",
@@ -274,7 +144,33 @@
       <command value="mvn clean package -DskipTests" />
     </option>
   </component>
-  <component name="RunManager" selected="JUnit.RandomTest.testInsertFindDelete">
+  <component name="RunManager" selected="Application.TestMain">
+    <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="poiApp.Main" />
+      <module name="gg-ds" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="poiApp.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="TestMain" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="dynamicHashFile.TestMain" />
+      <module name="gg-ds" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="dynamicHashFile.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="dataStructures.dynHash.test.Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="dataStructures.dynHash.test.Main" />
       <module name="gg-ds" />
@@ -284,37 +180,6 @@
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="RandomTest (1)" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="gg-ds" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="s2RandTest.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="s2RandTest" />
-      <option name="MAIN_CLASS_NAME" value="s2RandTest.RandomTest" />
-      <option name="TEST_OBJECT" value="class" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="RandomTest.testContainsExpected" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="gg-ds" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="s2RandTest.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="s2RandTest" />
-      <option name="MAIN_CLASS_NAME" value="s2RandTest.RandomTest" />
-      <option name="METHOD_NAME" value="testContainsExpected" />
-      <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -366,11 +231,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Application.TestMain" />
+        <item itemvalue="Application.Main" />
         <item itemvalue="JUnit.RandomTest.testInsertFindDelete" />
         <item itemvalue="Application.dataStructures.dynHash.test.Main" />
         <item itemvalue="JUnit.RandomTest.testInsertFind" />
-        <item itemvalue="JUnit.RandomTest (1)" />
-        <item itemvalue="JUnit.RandomTest.testContainsExpected" />
       </list>
     </recent_temporary>
   </component>

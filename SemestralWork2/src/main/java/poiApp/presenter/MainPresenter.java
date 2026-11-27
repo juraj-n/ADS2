@@ -29,12 +29,12 @@ public class MainPresenter {
         this.model = model;
 
         this.view.getGenerateBtn().addActionListener(e -> this.onGenerateBtn());
-        this.view.getShowAllBtn().addActionListener(e -> this.onShowAllBtn());
-        this.view.getSaveBtn().addActionListener(e -> this.onSaveBtn());
+        this.view.getPrintFileBtn().addActionListener(e -> this.onShowAllBtn());
+        this.view.getSaveCsvBtn().addActionListener(e -> this.onSaveBtn());
 
         this.view.getSearchPosBtn().addActionListener(e -> this.onSearchPosBtn());
-        this.view.getCreateBtn().addActionListener(e -> this.onCreateBtn());
-        this.view.getSearchNameBtn().addActionListener(e -> this.onSearchIdBtn());
+        this.view.getCreateNewBtn().addActionListener(e -> this.onCreateBtn());
+        this.view.getSearchIdBtn().addActionListener(e -> this.onSearchIdBtn());
     }
 
     public JPanel getView() {

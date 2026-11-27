@@ -10,7 +10,7 @@ public class SelectFilePresenter {
 
     public SelectFilePresenter(List<String> files, PoiAppNavigator navigator) {
         view.setFiles(files, navigator::onFileChosen);
-        view.getNewButton().addActionListener(e -> navigator.onNewEvidenceChosen());
+        view.getNewBtn().addActionListener(e -> navigator.onNewEvidenceChosen());
     }
 
     public JPanel getView() {
