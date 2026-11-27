@@ -73,9 +73,9 @@ public class Block<T extends Record<T>> {
         for (int i = 0; i < this._records.size(); i++) {
             sb.append("  [Record ").append(i).append("] - ");
             if (i < this._validCount) {
-                sb.append(this._records.get(i));
+                sb.append(this._records.get(i)).append(System.lineSeparator());
             } else {
-                sb.append("(empty)");
+                sb.append("(empty)").append(System.lineSeparator());
             }
         }
 

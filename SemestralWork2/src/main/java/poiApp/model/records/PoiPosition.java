@@ -60,7 +60,7 @@ public class PoiPosition implements Record<PoiPosition> {
     }
 
     @Override
-    public void print() {
-
+    public String toString() {
+        return "";
     }
 }

@@ -51,7 +51,7 @@ public class RandomTest {
             }
         }
 
-        this.dynHashFile.printFile();
+        System.out.println(this.dynHashFile.printFile());
         this.dynHashFile.close();
 
         System.out.println("[INSERT] " + insertCount);
