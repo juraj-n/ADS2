@@ -1,9 +1,12 @@
 # Maven
 SemestralWork/target/
+SemestralWork2/target/
 
 # IntelliJ
 SemestralWork/.idea/
 SemestralWork/*.iml
+SemestralWork2/.idea/
+SemestralWork2/*.iml
 
 # UML
 doc/UML/*.bkp
