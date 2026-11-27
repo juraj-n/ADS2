@@ -1,10 +1,13 @@
 package poiApp.presenter;
 
+import poiApp.AppConstants;
 import poiApp.model.PoiModel;
 import poiApp.view.PoiAppWindow;
-import poiApp.view.dialogs.NewEvidenceDialog;
 
 import javax.swing.*;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 
 public class PoiAppNavigator {
@@ -12,7 +15,9 @@ public class PoiAppNavigator {
     private final PoiMiscMethods miscMethods = new PoiMiscMethods();
     private PoiModel model;
 
-    public void startApp() {
+    public void startApp() throws IOException {
+        Files.createDirectories(Path.of(AppConstants.DATA_DIR));
+
         showSelectFileView(List.of()); // TODO: add file with saved files information
     }
 
