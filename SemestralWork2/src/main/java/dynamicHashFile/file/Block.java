@@ -67,14 +67,18 @@ public class Block<T extends Record<T>> {
         return Integer.BYTES + this._prototype.getSize() * this._blockFactor;
     }
 
-    public void print() {
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
         for (int i = 0; i < this._records.size(); i++) {
-            System.out.print("  [Record " + i + "] - ");
+            sb.append("  [Record ").append(i).append("] - ");
             if (i < this._validCount) {
-                this._records.get(i).print();
+                sb.append(this._records.get(i));
             } else {
-                System.out.println("(empty)");
+                sb.append("(empty)");
             }
         }
+
+        return sb.toString();
     }
 }

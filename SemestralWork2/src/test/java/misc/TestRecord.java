@@ -62,8 +62,8 @@ public class TestRecord implements Record<TestRecord> {
         return new TestRecord();
     }
     @Override
-    public void print() {
-        System.out.println("ID: " + this.id + ", Name: " + this.name);
+    public String toString() {
+        return "ID: " + this.id + ", Name: " + this.name;
     }
 }
 

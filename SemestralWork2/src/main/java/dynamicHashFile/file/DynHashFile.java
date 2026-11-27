@@ -167,18 +167,26 @@ public class DynHashFile<T extends Record<T>> {
         }
     }
 
-    public void printFile() {
+    public String printFile() {
+        StringBuilder sb = new StringBuilder();
         for (int i = 0; i < this._blockCount; i++) {
             if (this._freeBlocks.contains(i))
                 continue;
 
             Block<T> block = this.readBlock(i);
-            System.out.println("Block [" + i + "] (" + block.getValidCount() + "/" + this._blockFactor + ")");
+            sb.append("Block [")
+                    .append(i)
+                    .append("] (")
+                    .append(block.getValidCount())
+                    .append("/")
+                    .append(this._blockFactor)
+                    .append(")")
+                    .append(System.lineSeparator());
 
-            block.print();
-
-            System.out.println("________________");
+            sb.append(block);
+            sb.append("________________").append(System.lineSeparator());
         }
+        return sb.toString();
     }
 
 

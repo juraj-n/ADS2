@@ -105,9 +105,14 @@ public class Poi implements Record<Poi> {
         return new Poi();
     }
     @Override
-    public void print() {
-        // TODO: check print working
-        System.out.println("ID: " + this.id);
+    public String toString() {
+        return "ID: " + this.id
+                + ", Name: " + this.name
+                + ", Desc: " + this.desc
+                + ", Lat: " + this.lat
+                + ", Lon: " + this.lon
+                + ", CreatedAt: " + this.createdAt
+                + ", UpdatedAt: " + this.updatedAt;
     }
 
 
