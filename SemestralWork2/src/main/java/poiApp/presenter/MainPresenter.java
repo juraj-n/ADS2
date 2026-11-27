@@ -1,6 +1,6 @@
 package poiApp.presenter;
 
-import poiApp.model.Poi;
+import poiApp.model.records.Poi;
 import poiApp.model.PoiDto;
 import poiApp.model.PoiModel;
 import poiApp.view.dialogs.*;

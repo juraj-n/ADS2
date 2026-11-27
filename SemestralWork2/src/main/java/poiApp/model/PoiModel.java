@@ -1,12 +1,9 @@
 package poiApp.model;
 
 import dynamicHashFile.file.DynHashFile;
-import poiApp.AppConstants;
+import poiApp.model.records.Poi;
 
 import java.text.Normalizer;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.stream.Collectors;
 
 public class PoiModel {
     private final DynHashFile<Poi> file;

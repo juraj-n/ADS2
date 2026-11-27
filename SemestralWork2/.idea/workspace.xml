@@ -6,19 +6,12 @@
   <component name="ChangeListManager">
     <list default="true" id="4529ee42-7d5e-4ede-862b-eb166385f614" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/S1T2/slovakia_nodes.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/S1T2/testovacie_oblasti.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/poiApp/AppConstants.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/poiApp/AppConstants.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/poiApp/model/Poi.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/poiApp/model/records/Poi.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/poiApp/model/PoiModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/poiApp/model/PoiModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/poiApp/model/PoiPosition.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/poiApp/model/records/PoiPosition.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/poiApp/presenter/MainPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/poiApp/presenter/MainPresenter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/poiApp/presenter/SelectFilePresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/poiApp/presenter/SelectFilePresenter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/poiApp/view/views/MainView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/poiApp/view/views/MainView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/poiApp/view/views/SelectFileView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/poiApp/view/views/SelectFileView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/poiApp/view/views/SelectTreeView.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/presenter/MainPresenter.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/poiApp/presenter/MainPresenter.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/presenter/SelectFilePresenter.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/poiApp/presenter/SelectFilePresenter.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/view/views/MainView.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/poiApp/view/views/MainView.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/view/views/SelectFileView.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/poiApp/view/views/SelectFileView.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/poiApp/view/views/SelectTreeView.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/poiApp/presenter/PoiAppNavigator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/poiApp/presenter/PoiAppNavigator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/poiApp/presenter/PoiMiscMethods.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/poiApp/presenter/PoiMiscMethods.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

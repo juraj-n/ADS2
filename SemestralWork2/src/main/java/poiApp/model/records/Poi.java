@@ -1,4 +1,4 @@
-package poiApp.model;
+package poiApp.model.records;
 
 import dynamicHashFile.file.Record;
 

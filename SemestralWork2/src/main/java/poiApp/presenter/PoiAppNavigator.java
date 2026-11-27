@@ -1,6 +1,5 @@
 package poiApp.presenter;
 
-import poiApp.model.Poi;
 import poiApp.model.PoiModel;
 import poiApp.view.PoiAppWindow;
 
