@@ -14,6 +14,7 @@ public class PoiPosition implements Record<PoiPosition> {
 
     // TODO: change array list to multiple arrays of values (e.g. name, desc)
 
+    public PoiPosition() {}
     public PoiPosition(double lat, double lon) {
         this.lat = lat;
         this.lon = lon;

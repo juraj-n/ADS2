@@ -2,6 +2,7 @@ package poiApp.presenter;
 
 import poiApp.model.PoiModel;
 import poiApp.view.PoiAppWindow;
+import poiApp.view.dialogs.NewEvidenceDialog;
 
 import javax.swing.*;
 import java.util.List;
@@ -19,10 +20,11 @@ public class PoiAppNavigator {
         this.window.setContent(new SelectFilePresenter(fileNames, this).getView());
     }
     public void onFileChosen(String fileName) {
-        this.miscMethods.loadFileToModel(fileName, this.model);
+        this.setModel(fileName);
         this.showMainView();
     }
-    public void onNewEvidenceChosen() {
+    public void onNewEvidenceChosen(String evidenceName) {
+        this.setModel(evidenceName);
         this.showMainView();
     }
     private void showMainView() {
@@ -31,5 +33,8 @@ public class PoiAppNavigator {
 
     public JFrame getFrame() {
         return this.window.getFrame();
+    }
+    private void setModel(String fileName) {
+        this.model = new PoiModel(fileName);
     }
 }

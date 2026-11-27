@@ -1,6 +1,7 @@
 package poiApp.model;
 
 import dynamicHashFile.file.DynHashFile;
+import poiApp.AppConstants;
 import poiApp.model.records.Poi;
 import poiApp.model.records.PoiPosition;
 
@@ -9,9 +10,12 @@ import java.text.Normalizer;
 public class PoiModel {
     private final DynHashFile<Poi> idFile;
     private final DynHashFile<PoiPosition> posFile;
-    public PoiModel(DynHashFile<Poi> idFile, DynHashFile<PoiPosition> posFile) {
-        this.idFile = idFile;
-        this.posFile = posFile;
+    public PoiModel(String fileName) {
+        this.idFile = new DynHashFile<>(AppConstants.BLOCK_FACTOR, AppConstants.SAVING_FOLDER + fileName, new Poi());
+        this.posFile = new DynHashFile<>(AppConstants.BLOCK_FACTOR, AppConstants.SAVING_FOLDER + fileName, new PoiPosition());
+
+        this.idFile.open();
+        this.posFile.open();
     }
 
     private PoiDto convertToDto(Poi poi) {
