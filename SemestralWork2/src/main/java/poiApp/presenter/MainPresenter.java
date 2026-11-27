@@ -28,13 +28,15 @@ public class MainPresenter {
         this.navigator = navigator;
         this.model = model;
 
-        this.view.getGenerateBtn().addActionListener(e -> this.onGenerateBtn());
-        this.view.getPrintFileBtn().addActionListener(e -> this.onShowAllBtn());
-        this.view.getSaveCsvBtn().addActionListener(e -> this.onSaveBtn());
-
         this.view.getSearchPosBtn().addActionListener(e -> this.onSearchPosBtn());
         this.view.getCreateNewBtn().addActionListener(e -> this.onCreateBtn());
         this.view.getSearchIdBtn().addActionListener(e -> this.onSearchIdBtn());
+        // this.view.getDeleteIdBtn().addActionListener(e -> this.onDeleteIdBtn());
+
+        this.view.getPrintFileBtn().addActionListener(e -> this.onPrintFileBtn());
+        this.view.getGenerateBtn().addActionListener(e -> this.onGenerateBtn());
+        this.view.getSaveCsvBtn().addActionListener(e -> this.onSaveBtn());
+        // this.view.getSaveAndExitBtn().addActionListener(e -> this.onSaveAndExitBtn());
     }
 
     public JPanel getView() {
@@ -120,6 +122,30 @@ public class MainPresenter {
 
 
     // Topbar Buttons
+    private void onSearchPosBtn() {
+        SearchPosDialog dialog = new SearchPosDialog(this.navigator.getFrame());
+        dialog.getSubmitBtn().addActionListener(e -> this.onSearchPosForm(
+                dialog,
+                dialog.getLatitude(),
+                dialog.getLongitude()));
+        dialog.getCancelBtn().addActionListener(e -> dialog.close());
+        dialog.show();
+    }
+    private void onSearchPosForm(SearchPosDialog dialog, String latitude, String longitude) {
+        try {
+            double lat = Double.parseDouble(latitude);
+            double lon = Double.parseDouble(longitude);
+
+            this.currentDtos = this.model.findDtosByPosition(lat, lon);
+
+            dialog.close();
+            this.updateMainbar();
+        } catch (NumberFormatException nfex) {
+            dialog.showError("Nesprávny formát [123.456789]");
+        }
+    }
+
+
     private void onGenerateBtn() {
         GenerateDialog dialog = new GenerateDialog(this.navigator.getFrame());
         dialog.getSubmitBtn().addActionListener(e -> this.onGenerateForm(
@@ -161,7 +187,7 @@ public class MainPresenter {
     }
 
 
-    private void onShowAllBtn() {
+    private void onPrintFileBtn() {
         this.updateMainbar();
     }
 
@@ -221,27 +247,6 @@ public class MainPresenter {
         dialog.close();
     }
 
-
-    private void onSearchPosBtn() {
-        SearchPosDialog dialog = new SearchPosDialog(this.navigator.getFrame());
-        dialog.getSubmitBtn().addActionListener(e -> this.onSearchPosForm(
-                dialog,
-                dialog.getLatitude(),
-                dialog.getLongitude()));
-        dialog.getCancelBtn().addActionListener(e -> dialog.close());
-        dialog.show();
-    }
-    private void onSearchPosForm(SearchPosDialog dialog, String latitude, String longitude) {
-        try {
-            double lat = Double.parseDouble(latitude);
-            double lon = Double.parseDouble(longitude);
-
-            dialog.close();
-            this.updateMainbar();
-        } catch (NumberFormatException nfex) {
-            dialog.showError("Nesprávny formát [123.456789]");
-        }
-    }
 
     private void onCreateBtn() {
         CreateOrEditPoiDialog dialog = new CreateOrEditPoiDialog(this.navigator.getFrame(), "Vytvoriť POI", null);

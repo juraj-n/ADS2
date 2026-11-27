@@ -6,6 +6,7 @@ import poiApp.model.records.Poi;
 import poiApp.model.records.PoiPosition;
 
 import java.text.Normalizer;
+import java.util.List;
 
 public class PoiModel {
     private final DynHashFile<Poi> idFile;
@@ -30,7 +31,9 @@ public class PoiModel {
         return Normalizer.normalize(s, Normalizer.Form.NFD).replaceAll("\\p{M}", "").toLowerCase();
     }
 
-
+    public List<PoiDto> findDtosByPosition(double lat, double lon) {
+        return List.of();
+    }
     public boolean insert(Poi value) {
         return this.idFile.insert(value);
     }
