@@ -2,13 +2,16 @@ package poiApp.model;
 
 import dynamicHashFile.file.DynHashFile;
 import poiApp.model.records.Poi;
+import poiApp.model.records.PoiPosition;
 
 import java.text.Normalizer;
 
 public class PoiModel {
-    private final DynHashFile<Poi> file;
-    public PoiModel(DynHashFile<Poi> file) {
-        this.file = file;
+    private final DynHashFile<Poi> idFile;
+    private final DynHashFile<PoiPosition> posFile;
+    public PoiModel(DynHashFile<Poi> idFile, DynHashFile<PoiPosition> posFile) {
+        this.idFile = idFile;
+        this.posFile = posFile;
     }
 
     private PoiDto convertToDto(Poi poi) {
@@ -25,6 +28,9 @@ public class PoiModel {
 
 
     public boolean insert(Poi value) {
-        return file.insert(value);
+        return this.idFile.insert(value);
+    }
+    public boolean insert(PoiPosition value) {
+        return this.posFile.insert(value);
     }
 }
