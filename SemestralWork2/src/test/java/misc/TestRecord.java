@@ -1,6 +1,6 @@
 package misc;
 
-import dataStructures.dynHash.file.Record;
+import dynamicHashFile.file.Record;
 
 import java.io.*;
 import java.util.BitSet;

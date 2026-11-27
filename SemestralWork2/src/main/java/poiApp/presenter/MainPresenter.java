@@ -8,25 +8,16 @@ import poiApp.view.views.MainView;
 
 import javax.swing.*;
 import java.io.BufferedWriter;
-import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.UUID;
 
-/**
- * Class represents Presenter layer of application that connects GUI to model. Used by PoiAppNavigator.
- *
- * <p> Presenter tells model which operation to execute and validates the forms.
- *
- * @author Juraj Nižnanský
- * */
 public class MainPresenter {
     private final PoiAppNavigator navigator;
     private final MainView view = new MainView();
@@ -42,9 +33,8 @@ public class MainPresenter {
         this.view.getSaveBtn().addActionListener(e -> this.onSaveBtn());
 
         this.view.getSearchPosBtn().addActionListener(e -> this.onSearchPosBtn());
-        this.view.getSearchRadiusBtn().addActionListener(e -> this.onSearchRadiusBtn());
         this.view.getCreateBtn().addActionListener(e -> this.onCreateBtn());
-        this.view.getSearchNameBtn().addActionListener(e -> this.onSearchNameBtn());
+        this.view.getSearchNameBtn().addActionListener(e -> this.onSearchIdBtn());
     }
 
     public JPanel getView() {
@@ -58,7 +48,6 @@ public class MainPresenter {
     private void onDeleteDtoBtn(PoiDto dto) {
         this.currentDtos.remove(dto);
 
-        this.model.softDelete(dto);
         this.updateMainbar();
     }
     private void onEditDtoBtn(PoiDto dto) {
@@ -122,21 +111,8 @@ public class MainPresenter {
             return;
         }
 
-        this.model.softDelete(dto);
-        Poi updatePoi = new Poi()
-                .setId(dto.getId())
-                .setName(name)
-                .setDescription(description)
-                .setAddress(address)
-                .setLatitude(latitude)
-                .setLongitude(longitude)
-                .setCreatedAt(dto.getCreatedAt())
-                .setUpdatedAt(LocalDateTime.now());
-        this.model.insert(updatePoi);
 
-        PoiDto updatedDto = new PoiDto(dto.getId(), name, description, address, latitude, longitude, dto.getCreatedAt(), LocalDateTime.now());
-        int index = this.currentDtos.indexOf(dto);
-        this.currentDtos.set(index, updatedDto);
+        this.model.insert(new Poi());
 
         dialog.close();
         this.updateMainbar();
@@ -201,15 +177,7 @@ public class MainPresenter {
                 LocalDateTime createdAt = LocalDateTime.now();
                 LocalDateTime updatedAt = LocalDateTime.now();
 
-                Poi poi = new Poi()
-                        .setId(id)
-                        .setName(name)
-                        .setDescription(description)
-                        .setLatitude(latitude)
-                        .setLongitude(longitude)
-                        .setAddress(address)
-                        .setCreatedAt(createdAt)
-                        .setUpdatedAt(updatedAt);
+                Poi poi = new Poi();
 
                 model.insert(poi);
             }
@@ -222,7 +190,6 @@ public class MainPresenter {
 
 
     private void onShowAllBtn() {
-        this.currentDtos = model.findDtos(new double[]{-90.0, -180.0}, new double[]{90.0, 180.0});
         this.updateMainbar();
     }
 
@@ -245,7 +212,7 @@ public class MainPresenter {
         }
         fileName = fileName + "-" + dateTime;
 
-        List<Poi> all = model.findAll();
+        List<Poi> all = List.of();
         try {
             Files.createDirectories(Path.of("saved_pois"));
 
@@ -253,7 +220,7 @@ public class MainPresenter {
                 bw.write("id;name;description;lat;lon;address;created_at;updated_at");
                 bw.newLine();
                 for (var poi : all) {
-                    if (!poi.isDeleted()) {
+                    /*if (!poi.isDeleted()) {
                         bw.write(poi.getId() != null ? poi.getId() : "");
                         bw.write(";");
                         bw.write(poi.getName() != null ? poi.getName() : "");
@@ -271,7 +238,7 @@ public class MainPresenter {
                         bw.write(poi.getUpdatedAt() != null ? poi.getUpdatedAt().toString() : "");
 
                         bw.newLine();
-                    }
+                    }*/
                 }
             }
         } catch (IOException ioex) {
@@ -297,76 +264,12 @@ public class MainPresenter {
             double lat = Double.parseDouble(latitude);
             double lon = Double.parseDouble(longitude);
 
-            this.currentDtos = model.findDto(new double[]{lat, lon});
             dialog.close();
             this.updateMainbar();
         } catch (NumberFormatException nfex) {
             dialog.showError("Nesprávny formát [123.456789]");
         }
     }
-
-
-    private void onSearchRadiusBtn() {
-        SearchRadiusDialog dialog = new SearchRadiusDialog(this.navigator.getFrame());
-        dialog.getSubmitBtn().addActionListener(e -> this.onSearchRadiusForm(
-                dialog,
-                dialog.getLatitude(),
-                dialog.getLongitude(),
-                dialog.getRadius()
-        ));
-        dialog.getCancelBtn().addActionListener(e -> dialog.close());
-        dialog.show();
-    }
-    /**
-     * Kód vytvorený pomocou AI, zdokumentované v kapitole 5.
-     * */
-    private void onSearchRadiusForm(SearchRadiusDialog dialog, String lat, String lon, String radius) {
-        try {
-            double latitude = Double.parseDouble(lat);
-            double longitude = Double.parseDouble(lon);
-            double r = Double.parseDouble(radius);
-
-            double deltaLat = Math.toDegrees(r / 6_371_000.0);
-            double deltaLon = Math.toDegrees(r / (6_371_000.0 * Math.cos(Math.toRadians(latitude))));
-
-            double latMin = latitude - deltaLat;
-            double latMax = latitude + deltaLat;
-            double lonMin = longitude - deltaLon;
-            double lonMax = longitude + deltaLon;
-
-            boolean pole = latMax >= 90 || latMin <= -90;
-            latMin = Math.max(latMin, -90);
-            latMax = Math.min(latMax, 90);
-            if (pole) {
-                lonMin = -180;
-                lonMax = 180;
-            }
-
-            List<PoiDto> poisInSquare = new ArrayList<>();
-            if (lonMin < -180) {
-                poisInSquare.addAll(model.findDtos(new double[]{latMin, lonMin + 360}, new double[]{latMax, 180}));
-                poisInSquare.addAll(model.findDtos(new double[]{latMin, -180}, new double[]{latMax, lonMax}));
-            } else if (lonMax > 180) {
-                poisInSquare.addAll(model.findDtos(new double[]{latMin, lonMin}, new double[]{latMax, 180}));
-                poisInSquare.addAll(model.findDtos(new double[]{latMin, -180}, new double[]{latMax, lonMax - 360}));
-            } else {
-                poisInSquare.addAll(model.findDtos(new double[]{latMin, lonMin}, new double[]{latMax, lonMax}));
-            }
-
-            this.currentDtos = new ArrayList<>();
-            for (var poi : poisInSquare) {
-                if (PoiMiscMethods.haversine(latitude, longitude, poi.getLatitude(), poi.getLongitude()) <= r) {
-                    this.currentDtos.add(poi);
-                }
-            }
-
-            dialog.close();
-            this.updateMainbar();
-        } catch (NumberFormatException nfex) {
-            dialog.showError("Nesprávny formát [123.456789]!");
-        }
-    }
-
 
     private void onCreateBtn() {
         CreateOrEditPoiDialog dialog = new CreateOrEditPoiDialog(this.navigator.getFrame(), "Vytvoriť POI", null);
@@ -430,15 +333,7 @@ public class MainPresenter {
 
         String uuid = String.valueOf(UUID.randomUUID());
 
-        Poi poi = new Poi()
-                .setId(uuid)
-                .setName(name)
-                .setDescription(description)
-                .setAddress(address)
-                .setLatitude(latitude)
-                .setLongitude(longitude)
-                .setCreatedAt(LocalDateTime.now())
-                .setUpdatedAt(LocalDateTime.now());
+        Poi poi = new Poi();
 
         model.insert(poi);
 
@@ -446,38 +341,20 @@ public class MainPresenter {
     }
 
 
-    private void onSearchNameBtn() {
-        SearchNameDialog dialog = new SearchNameDialog(this.navigator.getFrame());
-        dialog.getSubmitBtn().addActionListener(e -> this.onSearchNameForm(
+    private void onSearchIdBtn() {
+        IdDialog dialog = new IdDialog(this.navigator.getFrame());
+        dialog.getSubmitBtn().addActionListener(e -> this.onSearchIdForm(
                 dialog,
-                dialog.getName(),
-                dialog.getMinLatitude(),
-                dialog.getMaxLatitude(),
-                dialog.getMinLongitude(),
-                dialog.getMaxLongitude()
+                dialog.getId()
         ));
         dialog.getCancelBtn().addActionListener(e -> dialog.close());
         dialog.show();
     }
-    private void onSearchNameForm(SearchNameDialog dialog, String name, String minLat, String maxLat, String minLon, String maxLon) {
-        if (name == null || name.isBlank()) {
+    private void onSearchIdForm(IdDialog dialog, String id) {
+        if (id == null || id.isBlank()) {
             dialog.showError("Názov nesmie byť prázdny!");
             return;
         }
-        double minLatitude, maxLatitude, minLongitude, maxLongitude;
-        try {
-            minLatitude = Double.parseDouble(minLat);
-            maxLatitude = Double.parseDouble(maxLat);
-            minLongitude = Double.parseDouble(minLon);
-            maxLongitude = Double.parseDouble(maxLon);
-        } catch (NumberFormatException nfex) {
-            dialog.showError("Nesprávny formát [123.456789]!");
-            return;
-        }
-
-        double[] minKeys = {minLatitude, minLongitude};
-        double[] maxKeys = {maxLatitude, maxLongitude};
-        this.currentDtos = model.findName(minKeys, maxKeys, name.trim());
         dialog.close();
         this.updateMainbar();
     }

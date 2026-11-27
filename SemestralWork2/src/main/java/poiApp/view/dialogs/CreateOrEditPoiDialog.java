@@ -21,11 +21,13 @@ public class CreateOrEditPoiDialog extends FormDialog {
         super(frame, title);
 
         if (poi != null) {
+            /*
             this.nameField.setText(poi.getName());
             this.descField.setText(poi.getDescription());
             this.addressField.setText(poi.getAddress());
             this.latField.setText(String.valueOf(poi.getLatitude()));
             this.lonField.setText(String.valueOf(poi.getLongitude()));
+            */
         }
 
         JPanel form = new JPanel(new GridLayout(0, 2, 5, 5));

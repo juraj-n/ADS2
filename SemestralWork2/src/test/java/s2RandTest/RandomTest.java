@@ -1,6 +1,6 @@
 package s2RandTest;
 
-import dataStructures.dynHash.file.DynHashFile;
+import dynamicHashFile.file.DynHashFile;
 import misc.TestRecord;
 import org.junit.jupiter.api.BeforeEach;
 import misc.TestConstants;

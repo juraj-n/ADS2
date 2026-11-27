@@ -14,25 +14,6 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
-    <build>
-        <plugins>
-            <plugin>
-                <artifactId>maven-jar-plugin</artifactId>
-                <configuration>
-                    <outputDirectory>${project.basedir}</outputDirectory>
-                    <excludes>
-                        <exclude>s1t2/**</exclude>
-                    </excludes>
-                    <archive>
-                        <manifest>
-                            <mainClass>poiApp.Main</mainClass>
-                        </manifest>
-                    </archive>
-                </configuration>
-            </plugin>
-        </plugins>
-    </build>
-
     <dependencies>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
@@ -40,44 +21,6 @@
             <version>5.13.4</version>
             <scope>test</scope>
         </dependency>
-
-        <dependency>
-            <groupId>local</groupId>
-            <artifactId>quadtree</artifactId>
-            <version>1.0</version>
-        </dependency>
-
-        <dependency>
-            <groupId>local</groupId>
-            <artifactId>metaloom-quadtree</artifactId>
-            <version>0.1.0</version>
-        </dependency>
-
-        <dependency>
-            <groupId>local</groupId>
-            <artifactId>kd-tree</artifactId>
-            <version>0.2</version>
-        </dependency>
-
-        <dependency>
-            <groupId>local</groupId>
-            <artifactId>tinspin-indexes</artifactId>
-            <version>2.1.6</version>
-        </dependency>
-
-        <dependency>
-            <groupId>local</groupId>
-            <artifactId>geo-assist</artifactId>
-            <version>1.0.4</version>
-        </dependency>
-
     </dependencies>
-
-    <repositories>
-        <repository>
-            <id>project-repo</id>
-            <url>file://${project.basedir}/lib/repo</url>
-        </repository>
-    </repositories>
 
 </project>

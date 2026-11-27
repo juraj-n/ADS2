@@ -81,13 +81,13 @@ public class MainView {
 
         for (var p : pois) {
             String[] values = {
-                    p.getName(),
+                    /*p.getName(),
                     p.getDescription(),
                     p.getAddress(),
                     String.valueOf(p.getLatitude()),
                     String.valueOf(p.getLongitude()),
                     p.getCreatedAt().format(format),
-                    p.getUpdatedAt().format(format)
+                    p.getUpdatedAt().format(format)*/
             };
             JPanel row = this.createRow(values, createButtons(p, onDeleteBtn, onEditBtn));
             row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 50));
