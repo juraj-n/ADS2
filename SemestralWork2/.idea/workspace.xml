@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="4529ee42-7d5e-4ede-862b-eb166385f614" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="JUnit5 Test Class" />
+        <option value="Interface" />
+        <option value="Enum" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 2
+}</component>
+  <component name="ProjectId" id="3KOupWy6qfLgOdXgfdpmwFGqSYI" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="1" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
+    &quot;Application.StructuresTestWithData.executor&quot;: &quot;Debug&quot;,
+    &quot;Application.dataStructures.dynHash.test.Main.executor&quot;: &quot;Run&quot;,
+    &quot;Application.poiApp.Main.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.KDTreeTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.KDTreeTest.testInsertFind.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.KDTreeTest.testInsertFindRandom.executor&quot;: &quot;Debug&quot;,
+    &quot;JUnit.KDTreeTest.testTreeContainsInserted.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.OschrenkKDTreeTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.OschrenkKDTreeTest.testInsertFind.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.QuadKDTreeDeprTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.QuadTreeTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.QuadTreeTest.testInsertFind.executor&quot;: &quot;Debug&quot;,
+    &quot;JUnit.QuadTreeTest.testTreeContainsInserted.executor&quot;: &quot;Debug&quot;,
+    &quot;JUnit.RandomTest (1).executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RandomTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RandomTest.testContainsExpected.executor&quot;: &quot;Debug&quot;,
+    &quot;JUnit.RandomTest.testDelete.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RandomTest.testInsertFind.executor&quot;: &quot;Debug&quot;,
+    &quot;JUnit.RandomTest.testInsertFindDelete.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.VarnupantQuadTreeTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.VarnupantQuadTreeTest.testInsertFindDelete.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.java in gg-ds.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.quadTree in gg-ds.executor&quot;: &quot;Debug&quot;,
+    &quot;JUnit.tree in gg-ds.executor&quot;: &quot;Run&quot;,
+    &quot;Maven.gg-ds [clean,package,-DSkipTests].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.gg-ds [clean,package,-DskipTests].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.gg-ds [clean].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.gg-ds [compile].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.gg-ds [install:install-file...].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.gg-ds [package,-DskipTests].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.gg-ds [package].executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit5&quot;,
+    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5&quot;: &quot;&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_directory_selection&quot;: &quot;G:/ADS2/SemestralWork/src/main/java/common&quot;,
+    &quot;last_opened_file_path&quot;: &quot;G:/ADS2/SemestralWork/data/S1T3&quot;,
+    &quot;onboarding.tips.debug.path&quot;: &quot;G:/ADS2/SemestralWork/src/main/java/Main.java&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.fileTypes&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="G:\ADS2\SemestralWork\data\S1T3" />
+      <recent name="G:\ADS2\SemestralWork\lib" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="G:\ADS2\SemestralWork\src\main\java\poiApp\model" />
+      <recent name="G:\ADS2\SemestralWork\lib" />
+      <recent name="G:\ADS2\SemestralWork\src\main\java\Tree" />
+    </key>
+    <key name="CreateTestDialog.Recents.Supers">
+      <recent name="" />
+    </key>
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="dataStructures.dynHash.file" />
+      <recent name="poiApp.view.views" />
+      <recent name="s1t2.otherTrees.qt" />
+      <recent name="s1t2.loadData" />
+      <recent name="temp" />
+    </key>
+    <key name="CreateTestDialog.RecentsKey">
+      <recent name="dataStructures.tree.quadTree" />
+      <recent name="dataStructures.tree.kdTree" />
+    </key>
+  </component>
+  <component name="RunAnythingCache">
+    <option name="myCommands">
+      <command value="mvn    install:install-file -Dfile=lib/kd-tree-0.2-SNAPSHOT.jar -DgroupId=local -DartifactId=kd-tree -Dversion=0.2 -Dpackaging=jar -DlocalRepositoryPath=lib/repo" />
+      <command value="mvn    install:install-file -Dfile=lib/Quadtree-1.0.jar -DgroupId=local -DartifactId=quadtree -Dversion=1.0 -Dpackaging=jar -DlocalRepositoryPath=lib/repo" />
+      <command value="mvn    install:install-file -Dfile=lib/jts-core-1.19.0.jar -DgroupId=local -DartifactId=jts-core -Dversion=1.19.0 -Dpackaging=jar -DlocalRepositoryPath=lib/repo" />
+      <command value="mvn    install:install-file -Dfile=lib/java-simple-quadtree.jar -DgroupId=local -DartifactId=java-simple-quadtree -Dversion=1.0 -Dpackaging=jar -DlocalRepositoryPath=lib/repo" />
+      <command value="mvn install:install-file -Dfile=lib/tinspin-indexes-2.1.6-SNAPSHOT.jar -DgroupId=org.tinspin -DartifactId=tinspin-indexes -Dversion=2.1.6-SNAPSHOT -Dpackaging=jar" />
+      <command value="mvn    install:install-file -Dfile=lib/tinspin-indexes-2.1.6-SNAPSHOT.jar -DgroupId=local -DartifactId=tinspin-indexes -Dversion=2.1.6 -Dpackaging=jar -DlocalRepositoryPath=lib/repo" />
+      <command value="mvn    install:install-file -Dfile=lib/geo-assist-1.0.4.jar -DgroupId=local -DartifactId=geo-assist -Dversion=1.0.4 -Dpackaging=jar -DlocalRepositoryPath=lib/repo" />
+      <command value="mvn    install:install-file -Dfile=lib/quadtree-1.0.1.jar -DgroupId=local -DartifactId=metaloom-quadtree -Dversion=1.0.1 -Dpackaging=jar -DlocalRepositoryPath=lib/repo" />
+      <command value="mvn    install:install-file -Dfile=lib/quadtree-0.1.0.jar -DgroupId=local -DartifactId=metaloom-quadtree -Dversion=0.1.0 -Dpackaging=jar -DlocalRepositoryPath=lib/repo" />
+      <command value="mvn package -DskipTests" />
+      <command value="mvn clean package -DSkipTests" />
+      <command value="mvn clean package -DskipTests" />
+    </option>
+  </component>
+  <component name="RunManager" selected="JUnit.RandomTest.testInsertFindDelete">
+    <configuration name="dataStructures.dynHash.test.Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="dataStructures.dynHash.test.Main" />
+      <module name="gg-ds" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="dataStructures.dynHash.test.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="RandomTest (1)" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="gg-ds" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="s2RandTest.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="s2RandTest" />
+      <option name="MAIN_CLASS_NAME" value="s2RandTest.RandomTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="RandomTest.testContainsExpected" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="gg-ds" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="s2RandTest.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="s2RandTest" />
+      <option name="MAIN_CLASS_NAME" value="s2RandTest.RandomTest" />
+      <option name="METHOD_NAME" value="testContainsExpected" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="RandomTest.testInsertFind" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="gg-ds" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="s2RandTest.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="s2RandTest" />
+      <option name="MAIN_CLASS_NAME" value="s2RandTest.RandomTest" />
+      <option name="METHOD_NAME" value="testInsertFind" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="RandomTest.testInsertFindDelete" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="gg-ds" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="s2RandTest.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="s2RandTest" />
+      <option name="MAIN_CLASS_NAME" value="s2RandTest.RandomTest" />
+      <option name="METHOD_NAME" value="testInsertFindDelete" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="SemestralWork" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="SemestralWork" />
+      <option name="filePath" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JUnit.RandomTest.testInsertFindDelete" />
+        <item itemvalue="Application.dataStructures.dynHash.test.Main" />
+        <item itemvalue="JUnit.RandomTest.testInsertFind" />
+        <item itemvalue="JUnit.RandomTest (1)" />
+        <item itemvalue="JUnit.RandomTest.testContainsExpected" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="jdk-21.0.2-openjdk-21.0.2-4caba194b151-4f524021" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="4529ee42-7d5e-4ede-862b-eb166385f614" name="Changes" comment="" />
+      <created>1791401594132</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1791401594132</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="UnknownFeatures">
+    <option featureType="com.intellij.fileTypeFactory" implementationName="*.csv" />
+  </component>
+  <component name="XDebuggerManager">
+    <pin-to-top-manager>
+      <pinned-members>
+        <PinnedItemInfo parentTag="org.locationtech.jts.index.quadtree.Root" memberName="items" />
+        <PinnedItemInfo parentTag="dataStructures.tree.quadTree.QuadNode" memberName="_xMin" />
+        <PinnedItemInfo parentTag="dataStructures.tree.kdTree.KDTree" memberName="_k" />
+        <PinnedItemInfo parentTag="dataStructures.tree.kdTree.KDNode" memberName="_keys" />
+        <PinnedItemInfo parentTag="dataStructures.dynHash.indexTrie.ExternalNode" memberName="_count" />
+      </pinned-members>
+    </pin-to-top-manager>
+  </component>
+</project>
