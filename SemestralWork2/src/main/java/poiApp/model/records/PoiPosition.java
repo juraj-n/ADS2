@@ -8,14 +8,17 @@ import java.util.BitSet;
 import java.util.List;
 
 public class PoiPosition implements Record<PoiPosition> {
+    private int poiCount;
     private double lat, lon;
     private final ArrayList<Poi> pois = new ArrayList<>(AppConstants.EQUAL_POS_COUNT);
+
     // TODO: change array list to multiple arrays of values (e.g. name, desc)
 
     public PoiPosition(double lat, double lon) {
         this.lat = lat;
         this.lon = lon;
     }
+    public boolean isFull() { return false; }
     public boolean insertPoi(Poi poi) {
         if (this.pois.size() < AppConstants.EQUAL_POS_COUNT) {
             this.pois.add(poi);
