@@ -18,7 +18,7 @@ public class PoiAppNavigator {
     public void startApp() throws IOException {
         Files.createDirectories(Path.of(AppConstants.DATA_DIR));
 
-        showSelectFileView(List.of()); // TODO: add file with saved files information
+        showSelectFileView(PoiMiscMethods.listEvidenceFiles()); // TODO: add file with saved files information
     }
 
     private void showSelectFileView(List<String> fileNames) {
