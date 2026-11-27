@@ -40,4 +40,7 @@ public class PoiModel {
     public boolean insert(PoiPosition value) {
         return this.posFile.insert(value);
     }
+    public PoiPosition find(double lat, double lon) {
+        return this.posFile.find(new PoiPosition(lat, lon));
+    }
 }

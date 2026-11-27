@@ -19,7 +19,7 @@ public class PoiPosition implements Record<PoiPosition> {
         this.lat = lat;
         this.lon = lon;
     }
-    public boolean isFull() { return false; }
+    public boolean isFull() { return this.poiCount >= AppConstants.EQUAL_POS_COUNT; }
     public boolean insertPoi(Poi poi) {
         if (this.pois.size() < AppConstants.EQUAL_POS_COUNT) {
             this.pois.add(poi);

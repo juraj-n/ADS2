@@ -14,6 +14,10 @@ public class Poi implements Record<Poi> {
     private double lat, lon;
     private LocalDateTime createdAt, updatedAt;
 
+    public Poi() {
+        this.createdAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
+    }
 
     @Override
     public boolean isEqualTo(Poi other) {
