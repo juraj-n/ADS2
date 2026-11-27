@@ -48,6 +48,9 @@ public class DynHashFile<T extends Record<T>> {
             throw new IllegalStateException("Error opening file! ", ioex);
         }
     }
+    /**
+     * Kód vytvorený pomocou AI, zdokumentované v kapitole 1.
+     * */
     private void loadFromMetadata(File metadata) {
         try (BufferedReader br = new BufferedReader(new FileReader(metadata))) {
             int blockFactor = Integer.parseInt(br.readLine());
@@ -131,6 +134,9 @@ public class DynHashFile<T extends Record<T>> {
             System.out.println(ioex.getMessage());
         }
     }
+    /**
+     * Kód vytvorený pomocou AI, zdokumentované v kapitole 1.
+     * */
     private void writeIndexTrie(BufferedWriter bw) throws IOException {
         LinkedList<IndexNode<T>> nodeStack = new LinkedList<>();
         LinkedList<String> pathStack = new LinkedList<>();
