@@ -3,11 +3,6 @@ package poiApp.view.dialogs;
 import javax.swing.*;
 import java.awt.*;
 
-/**
- * Dialog that asks user for latitude and longitude of the Pois to be found.
- *
- * @author Juraj Nižnanský
- * */
 public class SearchPosDialog extends FormDialog {
     private final JTextField latField = new JTextField(10);
     private final JTextField lonField = new JTextField(10);
@@ -25,10 +20,6 @@ public class SearchPosDialog extends FormDialog {
         this.addForm(form);
     }
 
-    public String getLatitude() {
-        return this.latField.getText();
-    }
-    public String getLongitude() {
-        return this.lonField.getText();
-    }
+    public String getLatitude() { return this.latField.getText(); }
+    public String getLongitude() { return this.lonField.getText(); }
 }

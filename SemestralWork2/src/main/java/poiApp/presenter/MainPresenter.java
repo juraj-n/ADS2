@@ -124,40 +124,12 @@ public class MainPresenter {
         GenerateDialog dialog = new GenerateDialog(this.navigator.getFrame());
         dialog.getSubmitBtn().addActionListener(e -> this.onGenerateForm(
                 dialog,
-                dialog.getCount(),
-                dialog.getMinLatField(),
-                dialog.getMaxLatField(),
-                dialog.getMinLonField(),
-                dialog.getMaxLonField()
+                dialog.getCount()
                 ));
         dialog.getCancelBtn().addActionListener(e -> dialog.close());
         dialog.show();
     }
-    private void onGenerateForm(GenerateDialog dialog, String count, String minLat, String maxLat, String minLon, String maxLon) {
-        double minLatitude, maxLatitude, minLongitude, maxLongitude;
-        try {
-            minLatitude = Double.parseDouble(minLat);
-            maxLatitude = Double.parseDouble(maxLat);
-            minLongitude = Double.parseDouble(minLon);
-            maxLongitude = Double.parseDouble(maxLon);
-        } catch (NumberFormatException nfex) {
-            dialog.showError("Nesprávny formát oblasti! [123.456789]");
-            return;
-        }
-        if (minLatitude < -90 || maxLatitude > 90) {
-            dialog.showError("Geo. Šírka musí byť v rozmedzí <-90, 90>");
-            return;
-        }
-        if (minLongitude < -180 || maxLongitude > 180) {
-            dialog.showError("Geo. Dĺžka musí byť v rozmedzí <-180, 180>");
-            return;
-        }
-
-        long minLatLong = Math.round(minLatitude * 1_000_000.0);
-        long maxLatLong = Math.round(maxLatitude * 1_000_000.0);
-        long minLonLong = Math.round(minLongitude * 1_000_000.0);
-        long maxLonLong = Math.round(maxLongitude * 1_000_000.0);
-
+    private void onGenerateForm(GenerateDialog dialog, String count) {
         try {
             int num = Integer.parseInt(count);
             String[] descs = {"Prameň", "Národný park", "Vodné dielo", "Pohorie", "Gejzír"};
@@ -168,9 +140,9 @@ public class MainPresenter {
                 String id = String.valueOf(UUID.randomUUID());
                 String name = "Úkaz";
                 String description = descs[generator.nextInt(descs.length)];
-                long lat = generator.nextLong(minLatLong, maxLatLong);
+                long lat = generator.nextLong(-90, 90);
                 double latitude = lat / 1_000_000.0;
-                long lon = generator.nextLong(minLonLong, maxLonLong);
+                long lon = generator.nextLong(-180, 180);
                 double longitude = lon / 1_000_000.0;
 
                 String address = adds[generator.nextInt(adds.length)];
@@ -195,12 +167,12 @@ public class MainPresenter {
 
 
     private void onSaveBtn() {
-        SaveDialog dialog = new SaveDialog(this.navigator.getFrame());
+        SaveCsvDialog dialog = new SaveCsvDialog(this.navigator.getFrame());
         dialog.getSubmitBtn().addActionListener(e -> this.onSaveForm(dialog, dialog.getName()));
         dialog.getCancelBtn().addActionListener(e -> dialog.close());
         dialog.show();
     }
-    private void onSaveForm(SaveDialog dialog, String fileName) {
+    private void onSaveForm(SaveCsvDialog dialog, String fileName) {
         String dateTime = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd-MM-yyyy_HH-mm-ss"));
         if (fileName == null || fileName.isBlank()) {
             dialog.showError("Názov súboru nesmie byť prázdny!");
@@ -342,7 +314,7 @@ public class MainPresenter {
 
 
     private void onSearchIdBtn() {
-        IdDialog dialog = new IdDialog(this.navigator.getFrame());
+        IdDialog dialog = new IdDialog(this.navigator.getFrame(), "Vyhľadať podľa ID");
         dialog.getSubmitBtn().addActionListener(e -> this.onSearchIdForm(
                 dialog,
                 dialog.getId()
