@@ -150,24 +150,24 @@ public class MainPresenter {
         dialog.show();
     }
     private void onCreateForm(CreatePoiDialog dialog, String name, String desc, String lat, String lon) {
-        if (name == null || name.isBlank()) {
+        if(name == null || name.isBlank()) {
             dialog.showError("Názov nesmie byť prázdny!");
             return;
         }
-        if (name.length() > AppConstants.NAME_LENGTH) {
+        if(name.length() > AppConstants.NAME_LENGTH) {
             dialog.showError("Dlhý názov (Max " + AppConstants.NAME_LENGTH + " znakov)!");
             return;
         }
-        if (desc == null || desc.isBlank()) {
+        if(desc == null || desc.isBlank()) {
             dialog.showError("Popis nesmie byť prázdny");
             return;
         }
-        if (desc.length() > AppConstants.DESC_LENGTH) {
+        if(desc.length() > AppConstants.DESC_LENGTH) {
             dialog.showError("Dlhý popis (Max " + AppConstants.DESC_LENGTH + " znakov)!");
             return;
         }
-        if ((lat.length() - lat.indexOf(".") - 1) > 5 ||
-                (lon.length() - lon.indexOf(".") - 1) > 5){
+        if((lat.length() - lat.indexOf(".") - 1) > 5 ||
+                (lon.length() - lon.indexOf(".") - 1) > 5) {
             dialog.showError("Maximálny počet desatinných miest je 5!");
             return;
         }
@@ -175,34 +175,51 @@ public class MainPresenter {
         try {
             latitude = Double.parseDouble(lat);
             longitude = Double.parseDouble(lon);
-        } catch (NumberFormatException nfex) {
-            dialog.showError("Nesprávny formát [123.123456]!");
+        } catch(NumberFormatException nfex) {
+            dialog.showError("Nesprávny formát [123.12345]!");
             return;
         }
-        if (latitude < -90 || latitude > 90) {
+        if(latitude < -90 || latitude > 90) {
             dialog.showError("Geo. šírka musí byť v rozmedzí <-90, 90>!");
             return;
         }
-        if (longitude < -180 || longitude > 180) {
+        if(longitude < -180 || longitude > 180) {
             dialog.showError("Geo. dĺžka musí byť v rozmedzí <-180, 180>!");
+            return;
+        }
+        long id;
+        try {
+            id = PoiMiscMethods.getNextId();
+        } catch (IllegalStateException isex) {
+            dialog.showError("Nepodarilo sa vytvoriť POI!");
             return;
         }
 
         PoiPosition posPoi = this.model.find(latitude, longitude);
         if (posPoi != null) {
-            // TODO: delete if possible
+            if (posPoi.isFull()) {
+                dialog.showError("Na pozícii sa už nachádzajú 2 POI!");
+                return;
+            }
+            if (!this.model.delete(latitude, longitude)) {
+                dialog.showError("Nepodarilo sa vytvoriť POI!");
+                return;
+            } else {
+                posPoi.insert(id, name, desc, LocalDateTime.now());
+            }
+        } else {
+            posPoi = new PoiPosition(latitude, longitude, id, name, desc);
         }
 
         Poi poi = new Poi();
-        poi.setId(0);
+        poi.setId(id);
         poi.setName(name);
         poi.setDescription(desc);
         poi.setLatitude(latitude);
         poi.setLongitude(longitude);
-        poi.setCreatedAt(LocalDateTime.now());
-        poi.setUpdatedAt(LocalDateTime.now());
 
         this.model.insert(poi);
+        this.model.insert(posPoi);
 
         dialog.close();
     }

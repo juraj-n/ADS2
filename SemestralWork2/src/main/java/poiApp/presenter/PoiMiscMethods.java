@@ -55,4 +55,36 @@ public class PoiMiscMethods {
             return List.of();
         }
     }
+    public static long getNextId() {
+        try {
+            long id = -1;
+
+            List<String> lines = new ArrayList<>();
+            try (BufferedReader br = new BufferedReader(new FileReader(AppConstants.SAVED_EVIDENCES_FILE))) {
+                String line;
+                while ((line = br.readLine()) != null) {
+                    String[] split = line.split(";");
+                    if (split[0].equals(currentEvd)) {
+                        id = Long.parseLong(split[1]);
+                        line = currentEvd + ";" + (id + 1);
+                    }
+                    lines.add(line);
+                }
+            }
+
+            if (id == -1)
+                throw new IllegalStateException("Evidence not found: " + currentEvd);
+
+            try (BufferedWriter bw = new BufferedWriter(new FileWriter(AppConstants.SAVED_EVIDENCES_FILE))) {
+                for (String l : lines) {
+                    bw.write(l);
+                    bw.newLine();
+                }
+            }
+
+            return id;
+        } catch (IOException ioex) {
+            throw new IllegalStateException("Error getting next id. ", ioex);
+        }
+    }
 }

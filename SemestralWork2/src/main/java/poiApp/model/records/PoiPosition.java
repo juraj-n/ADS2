@@ -28,7 +28,24 @@ public class PoiPosition implements Record<PoiPosition> {
         this.lat = lat;
         this.lon = lon;
     }
-    public boolean isNotFull() { return this.poiCount < AppConstants.EQUAL_POS_COUNT; }
+    public PoiPosition(double lat, double lon, long id, String name, String desc) {
+        this();
+        this.lat = lat;
+        this.lon = lon;
+        this.insert(id, name, desc, LocalDateTime.now());
+
+    }
+
+    public boolean isFull() { return this.poiCount >= AppConstants.EQUAL_POS_COUNT; }
+    public void insert(long id, String name, String desc, LocalDateTime dateTime) {
+        this.id[this.poiCount] = id;
+        this.name[this.poiCount] = name;
+        this.desc[this.poiCount] = desc;
+        this.createdAt[this.poiCount] = dateTime;
+        this.createdAt[this.poiCount] = dateTime;
+
+        this.poiCount++;
+    }
     public double getLatitude() { return this.lat; }
     public double getLongitude() { return this.lon; }
 

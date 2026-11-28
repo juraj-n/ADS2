@@ -18,6 +18,9 @@ public class Poi implements Record<Poi> {
         this.createdAt = LocalDateTime.now();
         this.updatedAt = LocalDateTime.now();
     }
+    public Poi(long id) {
+        this.id = id;
+    }
 
     @Override
     public boolean isEqualTo(Poi other) {

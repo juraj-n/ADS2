@@ -33,14 +33,27 @@ public class PoiModel {
 
     public List<PoiDto> findDtosByPosition(double lat, double lon) {
         return List.of();
-    }
+    } // TODO: remove
+
+
     public boolean insert(Poi value) {
         return this.idFile.insert(value);
     }
     public boolean insert(PoiPosition value) {
         return this.posFile.insert(value);
     }
+
+    public Poi find(long id) {
+        return this.idFile.find(new Poi(id));
+    }
     public PoiPosition find(double lat, double lon) {
         return this.posFile.find(new PoiPosition(lat, lon));
+    }
+
+    public boolean delete(long id) {
+        return this.idFile.delete(new Poi(id));
+    }
+    public boolean delete(double lat, double lon) {
+        return this.posFile.delete(new PoiPosition(lat, lon));
     }
 }
