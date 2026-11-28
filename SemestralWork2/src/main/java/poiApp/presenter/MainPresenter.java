@@ -367,6 +367,8 @@ public class MainPresenter {
     private void onSaveCsvBtn() {
         boolean success;
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(AppConstants.DATA_DIR + PoiMiscMethods.currentEvd + ".csv"))) {
+            PoiMiscMethods.appendCsvFile();
+
             bw.write("id;name;description;lat;lon;created_at;updated_at");
             bw.newLine();
 
@@ -390,7 +392,7 @@ public class MainPresenter {
                 }
             }
             success = true;
-        } catch (IOException ioex) {
+        } catch (IOException | IllegalStateException ex) {
             success = false;
         }
 

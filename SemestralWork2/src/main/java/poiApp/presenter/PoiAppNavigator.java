@@ -23,7 +23,13 @@ public class PoiAppNavigator {
         this.window.setContent(new SelectFilePresenter(fileNames, this).getView());
     }
     public void onFileChosen(String fileName) {
-        this.setNameOfEvd(fileName);
+        if (fileName.toLowerCase().endsWith(".csv")) {
+            this.setNameOfEvd(fileName.substring(0, fileName.length() - 4));
+            PoiMiscMethods.loadFromCsv(this.model);
+        } else {
+            this.setNameOfEvd(fileName);
+        }
+
         this.showMainView();
     }
     public void onNewEvidenceChosen(String evidenceName) {
