@@ -14,10 +14,8 @@ import javax.swing.*;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
@@ -51,63 +49,62 @@ public class MainPresenter {
 
     // Mainbar Edit
     private void onEditDtoBtn(PoiDto dto) {
-        // TODO: change to EditDialog
-        CreateOrEditPoiDialog dialog = new CreateOrEditPoiDialog(this.navigator.getFrame(), "Upraviť POI", dto);
+        EditPoiDialog dialog = new EditPoiDialog(this.navigator.getFrame(), "Upraviť POI", dto);
         dialog.getSubmitBtn().addActionListener(e -> this.onEditForm(
                 dialog,
                 dto,
                 dialog.getName(),
-                dialog.getDescription(),
-                dialog.getLatitude(),
-                dialog.getLongitude()
+                dialog.getDescription()
         ));
         dialog.getCancelBtn().addActionListener(e -> dialog.close());
         dialog.show();
     }
-    private void onEditForm(CreateOrEditPoiDialog dialog, PoiDto dto, String name, String description, String lat, String lon) {
-        if (name == null || name.isBlank()) {
+    private void onEditForm(EditPoiDialog dialog, PoiDto dto, String name, String desc) {
+        if(name == null || name.isBlank()) {
             dialog.showError("Názov nesmie byť prázdny!");
             return;
         }
-        if (name.length() > 15) {
-            dialog.showError("Názov nesmie obsahovať viac ako 15 znakov!");
+        if(name.length() > AppConstants.NAME_LENGTH) {
+            dialog.showError("Dlhý názov (Max " + AppConstants.NAME_LENGTH + " znakov)!");
             return;
         }
-        if (description == null || description.isBlank()) {
+        if(desc == null || desc.isBlank()) {
             dialog.showError("Popis nesmie byť prázdny");
             return;
         }
-        if (description.length() > 50) {
-            dialog.showError("Popis nesmie obsahovať viac ako 50 znakov!");
-            return;
-        }
-        if ((lat.length() - lat.indexOf(".") - 1) > 6){
-            dialog.showError("Maximálny počet desatinných miest je 6!");
-            return;
-        }
-        if ((lon.length() - lon.indexOf(".") - 1) > 6) {
-            dialog.showError("Maximálny počet desatinných miest je 6!");
-            return;
-        }
-        double latitude, longitude;
-        try {
-            latitude = Double.parseDouble(lat);
-            longitude = Double.parseDouble(lon);
-        } catch (NumberFormatException nfex) {
-            dialog.showError("Nesprávny formát [123.456789]!");
-            return;
-        }
-        if (latitude < -90 || latitude > 90) {
-            dialog.showError("Geo. šírka musí byť v rozmedzí <-90, 90>!");
-            return;
-        }
-        if (longitude < -180 || longitude > 180) {
-            dialog.showError("Geo. dĺžka musí byť v rozmedzí <-180, 180>!");
+        if(desc.length() > AppConstants.DESC_LENGTH) {
+            dialog.showError("Dlhý popis (Max " + AppConstants.DESC_LENGTH + " znakov)!");
             return;
         }
 
+        Poi poi = this.model.find(dto.getId());
+        this.model.delete(poi.getId());
+        Poi updatedPoi = new Poi();
+        updatedPoi.setId(poi.getId());
+        updatedPoi.setName(poi.getName());
+        updatedPoi.setDesc(poi.getDesc());
+        updatedPoi.setLatitude(poi.getLatitude());
+        updatedPoi.setLongitude(poi.getLongitude());
+        updatedPoi.setCreatedAt(poi.getCreatedAt());
+        updatedPoi.setUpdatedAt(LocalDateTime.now());
+        this.model.insert(updatedPoi);
 
-        this.model.insert(new Poi());
+        PoiPosition poiPos = this.model.find(dto.getLatitude(), dto.getLongitude());
+        this.model.delete(poiPos.getLatitude(), poiPos.getLongitude());
+        PoiPosition updatedPoiPos = new PoiPosition(poiPos.getLatitude(), poiPos.getLongitude());
+        for (int i = 0; i < poiPos.getPoiCount(); i++) {
+            boolean edited = poiPos.getId(i) == poi.getId();
+            updatedPoiPos.insert(
+                    poiPos.getId(i),
+                    edited ? name : poiPos.getName(i),
+                    edited ? desc : poiPos.getDesc(i),
+                    poiPos.getCreatedAt(i),
+                    edited ? LocalDateTime.now() : poiPos.getUpdatedAt(i)
+            );
+        }
+        this.model.insert(updatedPoiPos);
+
+        this.currentDtos = this.model.convertToDtos(updatedPoiPos);
 
         dialog.close();
         this.updateMainbar();
@@ -207,7 +204,7 @@ public class MainPresenter {
                 dialog.showError("Nepodarilo sa vytvoriť POI!");
                 return;
             } else {
-                posPoi.insert(id, name, desc, LocalDateTime.now());
+                posPoi.insert(id, name, desc, LocalDateTime.now(), LocalDateTime.now());
             }
         } else {
             posPoi = new PoiPosition(latitude, longitude, id, name, desc);

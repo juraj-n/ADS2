@@ -38,17 +38,17 @@ public class PoiPosition implements Record<PoiPosition> {
         this();
         this.lat = lat;
         this.lon = lon;
-        this.insert(id, name, desc, LocalDateTime.now());
+        this.insert(id, name, desc, LocalDateTime.now(), LocalDateTime.now());
 
     }
 
     public boolean isFull() { return this.poiCount >= AppConstants.EQUAL_POS_COUNT; }
-    public void insert(long id, String name, String desc, LocalDateTime dateTime) {
+    public void insert(long id, String name, String desc, LocalDateTime crAt, LocalDateTime upAt) {
         this.id[this.poiCount] = id;
         this.name[this.poiCount] = name;
         this.desc[this.poiCount] = desc;
-        this.createdAt[this.poiCount] = dateTime;
-        this.updatedAt[this.poiCount] = dateTime;
+        this.createdAt[this.poiCount] = crAt;
+        this.updatedAt[this.poiCount] = upAt;
 
         this.poiCount++;
     }
