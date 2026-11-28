@@ -13,6 +13,7 @@ import java.util.Arrays;
 import java.util.List;
 
 public class PoiMiscMethods {
+    public static String currentEvd;
     public static boolean createNewEvidence(String evdName) {
         try {
             if (Files.exists(Path.of(AppConstants.SAVED_EVIDENCES_FILE))) {

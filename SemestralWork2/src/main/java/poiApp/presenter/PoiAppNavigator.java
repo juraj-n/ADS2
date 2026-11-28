@@ -13,32 +13,33 @@ import java.util.List;
 public class PoiAppNavigator {
     private final PoiAppWindow window = new PoiAppWindow();
     private PoiModel model;
-    private final PoiMiscMethods miscMethods = new PoiMiscMethods(); // TODO: remove when not needed
 
     public void startApp() throws IOException {
         Files.createDirectories(Path.of(AppConstants.DATA_DIR));
 
-        showSelectFileView(PoiMiscMethods.listEvidenceFiles()); // TODO: add file with saved files information
+        showSelectFileView(PoiMiscMethods.listEvidenceFiles());
     }
     private void showSelectFileView(List<String> fileNames) {
         this.window.setContent(new SelectFilePresenter(fileNames, this).getView());
     }
     public void onFileChosen(String fileName) {
-        this.setModel(fileName);
+        this.setNameOfEvd(fileName);
         this.showMainView();
     }
     public void onNewEvidenceChosen(String evidenceName) {
-        this.setModel(evidenceName);
+        this.setNameOfEvd(evidenceName);
         this.showMainView();
     }
     private void showMainView() {
         this.window.setContent(new MainPresenter(this.model, this).getView());
     }
 
+
     public JFrame getFrame() {
         return this.window.getFrame();
     }
-    private void setModel(String fileName) {
+    private void setNameOfEvd(String fileName) {
+        PoiMiscMethods.currentEvd = fileName;
         this.model = new PoiModel(fileName);
     }
 }

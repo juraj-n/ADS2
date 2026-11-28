@@ -19,7 +19,6 @@ public class SelectFilePresenter {
         this.navigator = navigator;
 
         this.view.setFiles(files, this.navigator::onFileChosen);
-        //view.getNewBtn().addActionListener(e -> navigator.onNewEvidenceChosen());
         this.view.getNewBtn().addActionListener(e -> this.onNewEvidenceBtn());
     }
 
@@ -55,7 +54,5 @@ public class SelectFilePresenter {
         this.navigator.onNewEvidenceChosen(name);
     }
 
-    public JPanel getView() {
-        return this.view.getView();
-    }
+    public JPanel getView() { return this.view.getView(); }
 }
