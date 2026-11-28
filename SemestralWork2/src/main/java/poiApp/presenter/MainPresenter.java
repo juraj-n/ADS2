@@ -130,7 +130,6 @@ public class MainPresenter {
             double lon = Double.parseDouble(longitude);
 
             PoiPosition poiPos = this.model.find(lat, lon);
-
             this.currentDtos = this.model.convertToDtos(poiPos);
 
             dialog.close();
@@ -217,7 +216,7 @@ public class MainPresenter {
         Poi poi = new Poi();
         poi.setId(id);
         poi.setName(name);
-        poi.setDescription(desc);
+        poi.setDesc(desc);
         poi.setLatitude(latitude);
         poi.setLongitude(longitude);
 
@@ -225,6 +224,41 @@ public class MainPresenter {
         this.model.insert(posPoi);
 
         dialog.close();
+    }
+
+
+    private void onSearchIdBtn() {
+        IdDialog dialog = new IdDialog(this.navigator.getFrame(), "Vyhľadať podľa ID");
+        dialog.getSubmitBtn().addActionListener(e -> this.onSearchIdForm(
+                dialog,
+                dialog.getId()
+        ));
+        dialog.getCancelBtn().addActionListener(e -> dialog.close());
+        dialog.show();
+    }
+    private void onSearchIdForm(IdDialog dialog, String id) {
+        if (id == null || id.isBlank()) {
+            dialog.showError("ID nesmie byť prázdne!");
+            return;
+        }
+        long idLong;
+        try {
+            idLong = Long.parseLong(id);
+        } catch (NumberFormatException nfex) {
+            dialog.showError("Nesprávny formát!");
+            return;
+        }
+
+        Poi poi = this.model.find(idLong);
+        if (poi != null)
+            this.currentDtos = this.model.convertToDtos(poi);
+        else {
+            dialog.showError("POI so zadaným ID neexistuje!");
+            return;
+        }
+
+        dialog.close();
+        this.updateMainbar();
     }
 
 
@@ -329,24 +363,5 @@ public class MainPresenter {
         }
 
         dialog.close();
-    }
-
-
-    private void onSearchIdBtn() {
-        IdDialog dialog = new IdDialog(this.navigator.getFrame(), "Vyhľadať podľa ID");
-        dialog.getSubmitBtn().addActionListener(e -> this.onSearchIdForm(
-                dialog,
-                dialog.getId()
-        ));
-        dialog.getCancelBtn().addActionListener(e -> dialog.close());
-        dialog.show();
-    }
-    private void onSearchIdForm(IdDialog dialog, String id) {
-        if (id == null || id.isBlank()) {
-            dialog.showError("Názov nesmie byť prázdny!");
-            return;
-        }
-        dialog.close();
-        this.updateMainbar();
     }
 }

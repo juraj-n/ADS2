@@ -54,6 +54,21 @@ public class PoiModel {
 
         return dtos;
     }
+    public List<PoiDto> convertToDtos(Poi poi) {
+        List<PoiDto> dtos = new ArrayList<>();
+
+        dtos.add(new PoiDto(
+                poi.getId(),
+                poi.getName(),
+                poi.getDesc(),
+                poi.getLatitude(),
+                poi.getLongitude(),
+                poi.getCreatedAt(),
+                poi.getUpdatedAt()
+        ));
+
+        return dtos;
+    }
 
 
     public boolean insert(Poi value) {

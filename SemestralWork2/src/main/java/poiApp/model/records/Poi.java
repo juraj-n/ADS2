@@ -126,8 +126,8 @@ public class Poi implements Record<Poi> {
     public void setId(long id) { this.id = id; }
     public String getName() { return this.name; }
     public void setName(String name) { this.name = name; }
-    public String getDescription() { return this.desc; }
-    public void setDescription(String desc) { this.desc = desc; }
+    public String getDesc() { return this.desc; }
+    public void setDesc(String desc) { this.desc = desc; }
     public double getLatitude() { return this.lat; }
     public void setLatitude(double lat) { this.lat = lat; }
     public double getLongitude() { return this.lon; }
