@@ -129,7 +129,9 @@ public class MainPresenter {
             double lat = Double.parseDouble(latitude);
             double lon = Double.parseDouble(longitude);
 
-            this.currentDtos = this.model.findDtosByPosition(lat, lon);
+            PoiPosition poiPos = this.model.find(lat, lon);
+
+            this.currentDtos = this.model.convertToDtos(poiPos);
 
             dialog.close();
             this.updateMainbar();

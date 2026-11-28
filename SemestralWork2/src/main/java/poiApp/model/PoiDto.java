@@ -8,6 +8,16 @@ public class PoiDto {
     private double lat, lon;
     private LocalDateTime createdAt, updatedAt;
 
+    public PoiDto(long id, String name, String desc, double lat, double lon, LocalDateTime crAt, LocalDateTime upAt) {
+        this.id = id;
+        this.name = name;
+        this.desc = desc;
+        this.lat = lat;
+        this.lon = lon;
+        this.createdAt = crAt;
+        this.updatedAt = upAt;
+    }
+
     public long getId() { return this.id; }
     public String getName() { return this.name; }
     public String getDescription() { return this.desc; }

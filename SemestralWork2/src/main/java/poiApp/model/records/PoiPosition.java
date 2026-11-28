@@ -52,8 +52,6 @@ public class PoiPosition implements Record<PoiPosition> {
 
         this.poiCount++;
     }
-    public double getLatitude() { return this.lat; }
-    public double getLongitude() { return this.lon; }
 
     @Override
     public boolean isEqualTo(PoiPosition other) {
@@ -171,4 +169,13 @@ public class PoiPosition implements Record<PoiPosition> {
         }
         return sb.toString();
     }
+
+    public int getPoiCount() { return this.poiCount; }
+    public double getLatitude() { return this.lat; }
+    public double getLongitude() { return this.lon; }
+    public long getId(int index) { return this.id[index]; }
+    public String getName(int index) { return this.name[index]; }
+    public String getDesc(int index) { return this.desc[index]; }
+    public LocalDateTime getCreatedAt(int index) { return this.createdAt[index]; }
+    public LocalDateTime getUpdatedAt(int index) {return this.updatedAt[index]; }
 }

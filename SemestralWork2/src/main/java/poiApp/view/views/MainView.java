@@ -68,21 +68,20 @@ public class MainView {
     }
 
 
-    public void setPois(List<PoiDto> pois, Consumer<PoiDto> onEditBtn) {
+    public void setPois(List<PoiDto> dtos, Consumer<PoiDto> onEditBtn) {
         this.poiPanel.removeAll();
         DateTimeFormatter format = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm:ss");
 
-        for (var p : pois) {
+        for (var dto : dtos) {
             String[] values = {
-                    /*p.getName(),
-                    p.getDescription(),
-                    p.getAddress(),
-                    String.valueOf(p.getLatitude()),
-                    String.valueOf(p.getLongitude()),
-                    p.getCreatedAt().format(format),
-                    p.getUpdatedAt().format(format)*/
+                    dto.getName(),
+                    dto.getDescription(),
+                    String.valueOf(dto.getLatitude()),
+                    String.valueOf(dto.getLongitude()),
+                    dto.getCreatedAt().format(format),
+                    dto.getUpdatedAt().format(format)
             };
-            JPanel row = this.createRow(values, createButtons(p, onEditBtn));
+            JPanel row = this.createRow(values, createButtons(dto, onEditBtn));
             row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 50));
             this.poiPanel.add(row);
         }

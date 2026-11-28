@@ -6,6 +6,7 @@ import poiApp.model.records.Poi;
 import poiApp.model.records.PoiPosition;
 
 import java.text.Normalizer;
+import java.util.ArrayList;
 import java.util.List;
 
 public class PoiModel {
@@ -36,9 +37,23 @@ public class PoiModel {
         return Normalizer.normalize(s, Normalizer.Form.NFD).replaceAll("\\p{M}", "").toLowerCase();
     }
 
-    public List<PoiDto> findDtosByPosition(double lat, double lon) {
-        return List.of();
-    } // TODO: remove
+    public List<PoiDto> convertToDtos(PoiPosition poiPos) {
+        List<PoiDto> dtos = new ArrayList<>();
+
+        for (int i = 0; i < poiPos.getPoiCount(); i++) {
+            dtos.add(new PoiDto(
+                poiPos.getId(i),
+                    poiPos.getName(i),
+                    poiPos.getDesc(i),
+                    poiPos.getLatitude(),
+                    poiPos.getLongitude(),
+                    poiPos.getCreatedAt(i),
+                    poiPos.getUpdatedAt(i)
+            ));
+        }
+
+        return dtos;
+    }
 
 
     public boolean insert(Poi value) {
