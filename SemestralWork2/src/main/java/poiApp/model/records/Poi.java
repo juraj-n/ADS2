@@ -46,22 +46,22 @@ public class Poi implements Record<Poi> {
         try {
             // ID
             outStream.writeLong(this.id);
-            // Name (15 characters)
+            // Name (10 characters)
             String namePadding = String.format("%-" + AppConstants.NAME_LENGTH + "s", this.name);
             outStream.writeChars(namePadding.substring(0, AppConstants.NAME_LENGTH));
-            // Description (15 characters)
+            // Description (12 characters)
             String descPadding = String.format("%-" + AppConstants.DESC_LENGTH + "s", this.desc);
             outStream.writeChars(descPadding.substring(0, AppConstants.DESC_LENGTH));
             // Latitude * 100_000
-            int latScaled = (int) Math.round(this.lat) * 100_000;
+            int latScaled = (int) Math.round(this.lat * 100_000);
             outStream.writeInt(latScaled);
             // Longitude * 100_000
-            int lonScaled = (int) Math.round(this.lon) * 100_000;
+            int lonScaled = (int) Math.round(this.lon * 100_000);
             outStream.writeInt(lonScaled);
             // Created At (as long)
-            outStream.writeLong(createdAt.toEpochSecond(ZoneOffset.UTC));
+            outStream.writeLong(this.createdAt.toEpochSecond(ZoneOffset.UTC));
             // Updated At (as long)
-            outStream.writeLong(updatedAt.toEpochSecond(ZoneOffset.UTC));
+            outStream.writeLong(this.updatedAt.toEpochSecond(ZoneOffset.UTC));
         } catch (IOException ioex) {
             throw new IllegalStateException("Error creating byte array from POI. ", ioex);
         }
@@ -101,9 +101,7 @@ public class Poi implements Record<Poi> {
         }
     }
     @Override
-    public Poi createClass() {
-        return new Poi();
-    }
+    public Poi createClass() { return new Poi(); }
     @Override
     public String toString() {
         return "ID: " + this.id

@@ -3,33 +3,34 @@ package poiApp.model.records;
 import dynamicHashFile.file.Record;
 import poiApp.AppConstants;
 
-import java.util.ArrayList;
+import java.io.*;
+import java.nio.ByteBuffer;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.BitSet;
-import java.util.List;
 
 public class PoiPosition implements Record<PoiPosition> {
-    private int poiCount;
+    private int poiCount = 0;
     private double lat, lon;
-    private final ArrayList<Poi> pois = new ArrayList<>(AppConstants.EQUAL_POS_COUNT);
+    private long[] id;
+    private String[] name, desc;
+    private LocalDateTime[] createdAt, updatedAt;
 
-    // TODO: change array list to multiple arrays of values (e.g. name, desc)
-
-    public PoiPosition() {}
+    public PoiPosition() {
+        this.id = new long[AppConstants.EQUAL_POS_COUNT];
+        this.name = new String[AppConstants.EQUAL_POS_COUNT];
+        this.desc = new String[AppConstants.EQUAL_POS_COUNT];
+        this.createdAt = new LocalDateTime[] {LocalDateTime.now(), LocalDateTime.now()};
+        this.updatedAt = new LocalDateTime[] {LocalDateTime.now(), LocalDateTime.now()};
+    }
     public PoiPosition(double lat, double lon) {
+        this();
         this.lat = lat;
         this.lon = lon;
     }
-    public boolean isFull() { return this.poiCount >= AppConstants.EQUAL_POS_COUNT; }
-    public boolean insertPoi(Poi poi) {
-        if (this.pois.size() < AppConstants.EQUAL_POS_COUNT) {
-            this.pois.add(poi);
-            return true;
-        }
-        return false;
-    }
+    public boolean isNotFull() { return this.poiCount < AppConstants.EQUAL_POS_COUNT; }
     public double getLatitude() { return this.lat; }
     public double getLongitude() { return this.lon; }
-    public List<Poi> getPois() { return this.pois; }
 
     @Override
     public boolean isEqualTo(PoiPosition other) {
@@ -37,30 +38,114 @@ public class PoiPosition implements Record<PoiPosition> {
     }
     @Override
     public int getSize() {
-        return 0;
+        return AppConstants.EQUAL_POS_COUNT * Long.BYTES +                                  // IDs
+                AppConstants.EQUAL_POS_COUNT * Character.BYTES * AppConstants.NAME_LENGTH + // Names
+                AppConstants.EQUAL_POS_COUNT * Character.BYTES * AppConstants.DESC_LENGTH + // Descriptions
+                Integer.BYTES +                                                             // Latitude * 100_000
+                Integer.BYTES +                                                             // Longitude + 100_000
+                AppConstants.EQUAL_POS_COUNT * Long.BYTES +                                 // Created Ats
+                AppConstants.EQUAL_POS_COUNT * Long.BYTES;                                  // Updated Ats
     }
+    /**
+     * Kód vytvorený pomocou AI, zdokumentované v kapitole 3.
+     * */
     @Override
     public BitSet getHash() {
-        return null;
+        int latScaled = (int) Math.round(this.lat * 100_000);
+        int lonScaled = (int) Math.round(this.lon * 100_000);
+        return BitSet.valueOf(
+                ByteBuffer.allocate(Integer.BYTES * 2)
+                        .putInt(latScaled)
+                        .putInt(lonScaled)
+                        .array()
+        );
     }
-
     @Override
     public byte[] toBytes() {
-        return new byte[0];
-    }
+        ByteArrayOutputStream byteStream = new ByteArrayOutputStream();
+        DataOutputStream outStream = new DataOutputStream(byteStream);
 
+        try {
+            // Poi Count
+            outStream.writeInt(this.poiCount);
+            // Latitude * 100_000
+            int latScaled = (int) Math.round(this.lat * 100_000);
+            outStream.writeInt(latScaled);
+            // Latitude * 100_000
+            int lonScaled = (int) Math.round(this.lon * 100_000);
+            outStream.writeInt(lonScaled);
+
+            for (int i = 0; i < AppConstants.EQUAL_POS_COUNT; i++) {
+                // ID
+                outStream.writeLong(this.id[i]);
+                // Name (10 characters)
+                String namePadding = String.format("%-" + AppConstants.NAME_LENGTH + "s", this.name[i]);
+                outStream.writeChars(namePadding.substring(0, AppConstants.NAME_LENGTH));
+                // Description (12 characters)
+                String descPadding = String.format("%-" + AppConstants.DESC_LENGTH + "s", this.desc[i]);
+                outStream.writeChars(descPadding.substring(0, AppConstants.DESC_LENGTH));
+                // Created At (as long)
+                outStream.writeLong(this.createdAt[i].toEpochSecond(ZoneOffset.UTC));
+                // Updated At (as long)
+                outStream.writeLong(this.updatedAt[i].toEpochSecond(ZoneOffset.UTC));
+            }
+        } catch (IOException ioex) {
+            throw new IllegalStateException("Error creating byte array from PoiPosition. ", ioex);
+        }
+
+        return byteStream.toByteArray();
+    }
     @Override
     public void fromBytes(byte[] bytes) {
+        ByteArrayInputStream byteStream = new ByteArrayInputStream(bytes);
+        DataInputStream inStream = new DataInputStream(byteStream);
 
+        try {
+            this.poiCount = inStream.readInt();
+
+            this.lat = inStream.readInt() / 100_000.0;
+            this.lon = inStream.readInt() / 100_000.0;
+
+            for (int i = 0; i < AppConstants.EQUAL_POS_COUNT; i++) {
+                this.id[i] = inStream.readInt();
+
+                StringBuilder sb = new StringBuilder();
+                for (int j = 0; j < AppConstants.NAME_LENGTH; j++) {
+                    sb.append(inStream.readChar());
+                }
+                this.name[i] = sb.toString().stripTrailing();
+
+                sb = new StringBuilder();
+                for (int j = 0; j < AppConstants.DESC_LENGTH; j++) {
+                    sb.append(inStream.readChar());
+                }
+                this.desc[i] = sb.toString().stripTrailing();
+
+                this.createdAt[i] = LocalDateTime.ofEpochSecond(inStream.readLong(), 0, ZoneOffset.UTC);
+                this.updatedAt[i] = LocalDateTime.ofEpochSecond(inStream.readLong(), 0, ZoneOffset.UTC);
+            }
+        } catch (IOException ioex) {
+            throw new IllegalStateException("Error reading PoiPosition from bytes. ", ioex);
+        }
     }
-
     @Override
-    public PoiPosition createClass() {
-        return null;
-    }
-
+    public PoiPosition createClass() { return new PoiPosition(); }
     @Override
     public String toString() {
-        return "";
+        StringBuilder sb = new StringBuilder();
+        sb.append("Poi Count: ").append(this.poiCount)
+                .append(", Lat: ").append(this.lat)
+                .append(", Lon: ").append(this.lon)
+                .append(System.lineSeparator());
+
+        for (int i = 0; i < this.poiCount; i++) {
+            sb.append("  [").append(i).append("] ID: ").append(this.id[i])
+                    .append(", Name: ").append(this.name[i])
+                    .append(", Desc: ").append(this.desc[i])
+                    .append(", CreatedAt: ").append(this.createdAt[i])
+                    .append(", UpdatedAt: ").append(this.updatedAt[i])
+                    .append(System.lineSeparator());
+        }
+        return sb.toString();
     }
 }
