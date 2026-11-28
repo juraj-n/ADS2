@@ -33,6 +33,10 @@ public class PoiAppNavigator {
     private void showMainView() {
         this.window.setContent(new MainPresenter(this.model, this).getView());
     }
+    public void onSaveAndExit() {
+        this.model = null;
+        showSelectFileView(PoiMiscMethods.listEvidenceFiles());
+    }
 
 
     public JFrame getFrame() {

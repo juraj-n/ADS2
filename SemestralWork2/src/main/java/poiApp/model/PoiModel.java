@@ -25,18 +25,11 @@ public class PoiModel {
     public DynHashFile<Poi> getIdFile() { return this.idFile; }
     public DynHashFile<PoiPosition> getPosFile() { return this.posFile; }
 
-    private PoiDto convertToDto(Poi poi) {
-        // TODO: converter Poi -> PoiDto
-        return null;
-    }
-    private String removeDiacriticsAndLowerCase(String s) {
-        // TODO: check needed
-        if (s == null)
-            return null;
 
-        return Normalizer.normalize(s, Normalizer.Form.NFD).replaceAll("\\p{M}", "").toLowerCase();
+    public void save() {
+        this.idFile.close();
+        this.posFile.close();
     }
-
     public List<PoiDto> convertToDtos(PoiPosition poiPos) {
         List<PoiDto> dtos = new ArrayList<>();
 

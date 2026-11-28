@@ -39,7 +39,7 @@ public class MainPresenter {
         this.view.getPrintFileBtn().addActionListener(e -> this.onPrintFileBtn());
         this.view.getGenerateBtn().addActionListener(e -> this.onGenerateBtn());
         this.view.getSaveCsvBtn().addActionListener(e -> this.onSaveCsvBtn());
-        // this.view.getSaveAndExitBtn().addActionListener(e -> this.onSaveAndExitBtn());
+        this.view.getSaveAndExitBtn().addActionListener(e -> this.onSaveAndExitBtn());
     }
 
     public JPanel getView() {
@@ -399,5 +399,10 @@ public class MainPresenter {
         }
 
         SaveCsvWindow window = new SaveCsvWindow(this.navigator.getFrame(), success);
+    }
+
+    private void onSaveAndExitBtn() {
+        this.model.save();
+        this.navigator.onSaveAndExit();
     }
 }
