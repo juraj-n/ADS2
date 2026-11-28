@@ -12,15 +12,14 @@ import java.util.List;
 
 public class PoiAppNavigator {
     private final PoiAppWindow window = new PoiAppWindow();
-    private final PoiMiscMethods miscMethods = new PoiMiscMethods();
     private PoiModel model;
+    private final PoiMiscMethods miscMethods = new PoiMiscMethods(); // TODO: remove when not needed
 
     public void startApp() throws IOException {
         Files.createDirectories(Path.of(AppConstants.DATA_DIR));
 
         showSelectFileView(PoiMiscMethods.listEvidenceFiles()); // TODO: add file with saved files information
     }
-
     private void showSelectFileView(List<String> fileNames) {
         this.window.setContent(new SelectFilePresenter(fileNames, this).getView());
     }

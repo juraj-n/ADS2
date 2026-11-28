@@ -1,10 +1,14 @@
 package poiApp.presenter;
 
+import poiApp.AppConstants;
 import poiApp.view.dialogs.NewEvidenceDialog;
 import poiApp.view.views.SelectFileView;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 import java.util.List;
 
 public class SelectFilePresenter {
@@ -35,6 +39,15 @@ public class SelectFilePresenter {
         }
         if (name.length() > 10) {
             dialog.showError("Dlhý názov súboru!");
+            return;
+        }
+        try {
+            if (!PoiMiscMethods.createNewEvidence(name.strip())) {
+                dialog.showError("Názov sa používa!");
+                return;
+            }
+        } catch (IllegalStateException isex) {
+            dialog.showError("Nebolo možné vytvoriť evidenciu!");
             return;
         }
 
