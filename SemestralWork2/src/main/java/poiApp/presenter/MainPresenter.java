@@ -8,6 +8,7 @@ import poiApp.model.records.PoiPosition;
 import poiApp.view.dialogs.*;
 import poiApp.view.views.MainView;
 import poiApp.view.windows.PrintFileWindow;
+import poiApp.view.windows.SaveCsvWindow;
 
 import javax.swing.*;
 import java.io.BufferedWriter;
@@ -19,7 +20,6 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Random;
-import java.util.UUID;
 
 public class MainPresenter {
     private final PoiAppNavigator navigator;
@@ -38,7 +38,7 @@ public class MainPresenter {
 
         this.view.getPrintFileBtn().addActionListener(e -> this.onPrintFileBtn());
         this.view.getGenerateBtn().addActionListener(e -> this.onGenerateBtn());
-        this.view.getSaveCsvBtn().addActionListener(e -> this.onSaveBtn());
+        this.view.getSaveCsvBtn().addActionListener(e -> this.onSaveCsvBtn());
         // this.view.getSaveAndExitBtn().addActionListener(e -> this.onSaveAndExitBtn());
     }
 
@@ -368,58 +368,36 @@ public class MainPresenter {
     }
 
 
-    private void onSaveBtn() {
-        SaveCsvDialog dialog = new SaveCsvDialog(this.navigator.getFrame());
-        dialog.getSubmitBtn().addActionListener(e -> this.onSaveForm(dialog, dialog.getName()));
-        dialog.getCancelBtn().addActionListener(e -> dialog.close());
-        dialog.show();
-    }
-    private void onSaveForm(SaveCsvDialog dialog, String fileName) {
-        String dateTime = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd-MM-yyyy_HH-mm-ss"));
-        if (fileName == null || fileName.isBlank()) {
-            dialog.showError("Názov súboru nesmie byť prázdny!");
-            return;
-        }
-        if (fileName.length() > 30) {
-            dialog.showError("Názov nesmie obsahovať viac ako 30 znakov!");
-            return;
-        }
-        fileName = fileName + "-" + dateTime;
+    private void onSaveCsvBtn() {
+        boolean success;
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(AppConstants.DATA_DIR + PoiMiscMethods.currentEvd + ".csv"))) {
+            bw.write("id;name;description;lat;lon;created_at;updated_at");
+            bw.newLine();
 
-        List<Poi> all = List.of();
-        try {
-            Files.createDirectories(Path.of("saved_pois"));
-
-            try (BufferedWriter bw = new BufferedWriter(new FileWriter("saved_pois/" + fileName + ".csv"))) {
-                bw.write("id;name;description;lat;lon;address;created_at;updated_at");
-                bw.newLine();
-                for (var poi : all) {
-                    /*if (!poi.isDeleted()) {
-                        bw.write(poi.getId() != null ? poi.getId() : "");
-                        bw.write(";");
-                        bw.write(poi.getName() != null ? poi.getName() : "");
-                        bw.write(";");
-                        bw.write(poi.getDescription() != null ? poi.getDescription() : "");
-                        bw.write(";");
-                        bw.write(String.valueOf(poi.getLatitude()));
-                        bw.write(";");
-                        bw.write(String.valueOf(poi.getLongitude()));
-                        bw.write(";");
-                        bw.write(poi.getAddress() != null ? poi.getAddress() : "");
-                        bw.write(";");
-                        bw.write(poi.getCreatedAt() != null ? poi.getCreatedAt().toString() : "");
-                        bw.write(";");
-                        bw.write(poi.getUpdatedAt() != null ? poi.getUpdatedAt().toString() : "");
-
-                        bw.newLine();
-                    }*/
+            long maxId = PoiMiscMethods.getNextId();
+            for (int i = 0; i < maxId; i++) {
+                Poi poi = this.model.find(i);
+                if (poi != null) {
+                    bw.write(String.valueOf(poi.getId()));
+                    bw.write(";");
+                    bw.write(poi.getName());
+                    bw.write(";");
+                    bw.write(poi.getDesc());
+                    bw.write(";");
+                    bw.write(String.valueOf(poi.getLatitude()));
+                    bw.write(";");
+                    bw.write(String.valueOf(poi.getLongitude()));
+                    bw.write(";");
+                    bw.write(String.valueOf(poi.getCreatedAt()));
+                    bw.write(String.valueOf(poi.getUpdatedAt()));
+                    bw.newLine();
                 }
             }
+            success = true;
         } catch (IOException ioex) {
-            dialog.showError("Súbor sa nepodarilo uložiť!");
-            return;
+            success = false;
         }
 
-        dialog.close();
+        SaveCsvWindow window = new SaveCsvWindow(this.navigator.getFrame(), success);
     }
 }
