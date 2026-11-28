@@ -166,6 +166,8 @@ public class PoiPosition implements Record<PoiPosition> {
                     .append(", Desc: ").append(this.desc[i])
                     .append(", CreatedAt: ").append(this.createdAt[i])
                     .append(", UpdatedAt: ").append(this.updatedAt[i]);
+            if (i < this.poiCount - 1)
+                sb.append(System.lineSeparator());
         }
         return sb.toString();
     }

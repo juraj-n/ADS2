@@ -74,6 +74,7 @@ public class MainView {
 
         for (var dto : dtos) {
             String[] values = {
+                    String.valueOf(dto.getId()),
                     dto.getName(),
                     dto.getDescription(),
                     String.valueOf(dto.getLatitude()),
@@ -91,7 +92,7 @@ public class MainView {
     }
     private JPanel createRow(String[] values, JComponent btns) {
         JPanel row = new JPanel(new BorderLayout());
-        String[] headerValues = new String[]{"Názov", "Popis", "Adresa", "Geo. Šírka", "Geo. Dĺžka", "Vytvorené", "Upravené"};
+        String[] headerValues = new String[]{"Id", "Názov", "Popis", "Geo. Šírka", "Geo. Dĺžka", "Vytvorené", "Upravené"};
 
         JPanel cells = new JPanel(new GridLayout(1, values.length, 0, 0));
         for (int i = 0; i < values.length; i++) {
