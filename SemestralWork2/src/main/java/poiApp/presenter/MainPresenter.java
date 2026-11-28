@@ -321,32 +321,41 @@ public class MainPresenter {
         dialog.show();
     }
     private void onGenerateForm(GenerateDialog dialog, String count) {
+        int num = 0;
         try {
-            int num = Integer.parseInt(count);
-            String[] descs = {"Prameň", "Národný park", "Vodné dielo", "Pohorie", "Gejzír"};
-            String[] adds = {"Veľká Fatra", "Malá Fatra", "Vysoké Tatry", "Nízke Tatry", "Nedá sa určiť"};
-            Random generator = new Random();
-
-            for (int i = 0; i < num; i++) {
-                String id = String.valueOf(UUID.randomUUID());
-                String name = "Úkaz";
-                String description = descs[generator.nextInt(descs.length)];
-                long lat = generator.nextLong(-90, 90);
-                double latitude = lat / 1_000_000.0;
-                long lon = generator.nextLong(-180, 180);
-                double longitude = lon / 1_000_000.0;
-
-                String address = adds[generator.nextInt(adds.length)];
-                LocalDateTime createdAt = LocalDateTime.now();
-                LocalDateTime updatedAt = LocalDateTime.now();
-
-                Poi poi = new Poi();
-
-                model.insert(poi);
-            }
+            num = Integer.parseInt(count);
         } catch (NumberFormatException nfex) {
             dialog.showError("Nesprávny formát čísla!");
             return;
+        }
+
+        String[] names = {"Hrad", "Rozhľadňa", "Jaskyňa", "Vodopád", "Kaviareň"};
+        String[] descs = {"Super", "Pekný výhľad", "Tiché miesto", "Vstup Zdarma", "Nič Moc"};
+
+        Random generator = new Random();
+        int created = 0;
+        while (created < num) {
+            long id = PoiMiscMethods.getNextId();
+            String name = names[generator.nextInt(names.length)];
+            String desc = descs[generator.nextInt(descs.length)];
+            double latitude = generator.nextLong(-9_000_000, 9_000_001) / 100_000.0;
+            double longitude = generator.nextLong(-18_000_000, 18_000_001) / 100_000.0;
+
+
+            PoiPosition poiPos = new PoiPosition(latitude, longitude, id, name, desc);
+            if (!this.model.insert(poiPos))
+                continue;
+
+            Poi poi = new Poi();
+            poi.setId(id);
+            poi.setName(name);
+            poi.setDesc(desc);
+            poi.setLatitude(latitude);
+            poi.setLongitude(longitude);
+
+            this.model.insert(poi);
+
+            created++;
         }
         dialog.close();
     }
