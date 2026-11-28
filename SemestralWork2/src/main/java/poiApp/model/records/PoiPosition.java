@@ -52,6 +52,33 @@ public class PoiPosition implements Record<PoiPosition> {
 
         this.poiCount++;
     }
+    public void remove(long id) {
+        int index = -1;
+        for (int i = 0; i < this.poiCount; i++) {
+            if (this.id[i] == id) {
+                index = i;
+                break;
+            }
+        }
+        if (index == -1)
+            return;
+
+        for (int i = index; i < this.poiCount - 1; i++) {
+            this.id[i] = this.id[i + 1];
+            this.name[i] = this.name[i + 1];
+            this.desc[i] = this.desc[i + 1];
+            this.createdAt[i] = this.createdAt[i + 1];
+            this.updatedAt[i] = this.updatedAt[i + 1];
+        }
+
+        this.id[this.poiCount - 1] = 0;
+        this.name[this.poiCount - 1] = "";
+        this.desc[this.poiCount - 1] = "";
+        this.createdAt[this.poiCount - 1] = LocalDateTime.now();
+        this.updatedAt[this.poiCount - 1] = LocalDateTime.now();
+
+        this.poiCount--;
+    }
 
     @Override
     public boolean isEqualTo(PoiPosition other) {

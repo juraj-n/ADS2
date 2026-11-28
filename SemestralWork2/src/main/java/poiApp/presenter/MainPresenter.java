@@ -34,7 +34,7 @@ public class MainPresenter {
         this.view.getSearchPosBtn().addActionListener(e -> this.onSearchPosBtn());
         this.view.getCreateNewBtn().addActionListener(e -> this.onCreateBtn());
         this.view.getSearchIdBtn().addActionListener(e -> this.onSearchIdBtn());
-        // this.view.getDeleteIdBtn().addActionListener(e -> this.onDeleteIdBtn());
+        this.view.getDeleteIdBtn().addActionListener(e -> this.onDeleteIdBtn());
 
         this.view.getPrintFileBtn().addActionListener(e -> this.onPrintFileBtn());
         this.view.getGenerateBtn().addActionListener(e -> this.onGenerateBtn());
@@ -256,6 +256,55 @@ public class MainPresenter {
             dialog.showError("POI so zadaným ID neexistuje!");
             return;
         }
+
+        dialog.close();
+        this.updateMainbar();
+    }
+
+
+    private void onDeleteIdBtn() {
+        IdDialog dialog = new IdDialog(this.navigator.getFrame(), "Vyradiť podľa ID");
+        dialog.getSubmitBtn().addActionListener(e -> this.onDeleteIdFrom(
+                dialog,
+                dialog.getId()
+        ));
+        dialog.getCancelBtn().addActionListener(e -> dialog.close());
+        dialog.show();
+    }
+    private void onDeleteIdFrom(IdDialog dialog, String id) {
+        if (id == null || id.isBlank()) {
+            dialog.showError("ID nesmie byť prázdne!");
+            return;
+        }
+        long idLong;
+        try {
+            idLong = Long.parseLong(id);
+        } catch (NumberFormatException nfex) {
+            dialog.showError("Nesprávny formát!");
+            return;
+        }
+
+        // Find in ID File
+        Poi poi = this.model.find(idLong);
+        if (poi == null) {
+            dialog.showError("POI so zadaným ID neexistuje!");
+            return;
+        }
+        // Find in Pos File
+        PoiPosition poiPos = this.model.find(poi.getLatitude(), poi.getLongitude());
+
+        // Remove from both files
+        this.model.delete(poi.getId());
+        this.model.delete(poiPos.getLatitude(), poiPos.getLongitude());
+
+        // Insert back to Pos File if POI with equal position still exists
+        if (poiPos.getPoiCount() >= 1) {
+            poiPos.remove(idLong);
+            this.model.insert(poiPos);
+        }
+
+        if (this.currentDtos != null)
+            this.currentDtos.removeIf(dto -> dto.getId() == poi.getId());
 
         dialog.close();
         this.updateMainbar();
