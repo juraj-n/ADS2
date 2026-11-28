@@ -45,7 +45,8 @@ public class PoiMiscMethods {
 
             String line;
             while((line = br.readLine()) != null) {
-                evidencesInfo.add(line);
+                String[] evdName = line.split(";");
+                evidencesInfo.add(evdName[0]);
             }
 
             return evidencesInfo;
