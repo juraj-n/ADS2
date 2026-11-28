@@ -68,7 +68,7 @@ public class MainView {
     }
 
 
-    public void setPois(List<PoiDto> pois, Consumer<PoiDto> onDeleteBtn, Consumer<PoiDto> onEditBtn) {
+    public void setPois(List<PoiDto> pois, Consumer<PoiDto> onEditBtn) {
         this.poiPanel.removeAll();
         DateTimeFormatter format = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm:ss");
 
@@ -82,7 +82,7 @@ public class MainView {
                     p.getCreatedAt().format(format),
                     p.getUpdatedAt().format(format)*/
             };
-            JPanel row = this.createRow(values, createButtons(p, onDeleteBtn, onEditBtn));
+            JPanel row = this.createRow(values, createButtons(p, onEditBtn));
             row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 50));
             this.poiPanel.add(row);
         }
@@ -118,15 +118,12 @@ public class MainView {
 
         return row;
     }
-    private JPanel createButtons(PoiDto poi, Consumer<PoiDto> onDelelte, Consumer<PoiDto> onEdit) {
-        JButton deleteBtn = new JButton("✕");
-        deleteBtn.addActionListener(e -> onDelelte.accept(poi));
-
+    private JPanel createButtons(PoiDto poi, Consumer<PoiDto> onEdit) {
+        // TODO: change to only contain one Button not whole Panel -> changed from Delete btn
         JButton editBtn = new JButton("✎");
         editBtn.addActionListener(e -> onEdit.accept(poi));
 
         JPanel buttons = new JPanel(new GridLayout(2, 0));
-        buttons.add(deleteBtn);
         buttons.add(editBtn);
 
         return buttons;

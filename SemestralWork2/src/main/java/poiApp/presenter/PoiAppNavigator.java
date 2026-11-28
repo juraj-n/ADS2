@@ -41,5 +41,6 @@ public class PoiAppNavigator {
     private void setNameOfEvd(String fileName) {
         PoiMiscMethods.currentEvd = fileName;
         this.model = new PoiModel(fileName);
+        this.window.setAppName(fileName);
     }
 }

@@ -30,7 +30,6 @@ public class PoiAppWindow {
         this.frame.revalidate();
         this.frame.repaint();
     }
-    public JFrame getFrame() {
-        return this.frame;
-    }
+    public JFrame getFrame() { return this.frame; }
+    public void setAppName(String evdName) { this.frame.setTitle("gg - POI Manager (" + evdName + ")"); }
 }

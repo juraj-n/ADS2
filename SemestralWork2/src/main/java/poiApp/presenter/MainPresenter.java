@@ -45,16 +45,12 @@ public class MainPresenter {
         return this.view.getView();
     }
     private void updateMainbar() {
-        this.view.setPois(this.currentDtos, this::onDeleteDtoBtn, this::onEditDtoBtn);
+        this.view.setPois(this.currentDtos, this::onEditDtoBtn);
     }
 
-    // Mainbar Delete / Edit
-    private void onDeleteDtoBtn(PoiDto dto) {
-        this.currentDtos.remove(dto);
-
-        this.updateMainbar();
-    }
+    // Mainbar Edit
     private void onEditDtoBtn(PoiDto dto) {
+        // TODO: change to EditDialog
         CreateOrEditPoiDialog dialog = new CreateOrEditPoiDialog(this.navigator.getFrame(), "Upraviť POI", dto);
         dialog.getSubmitBtn().addActionListener(e -> this.onEditForm(
                 dialog,
