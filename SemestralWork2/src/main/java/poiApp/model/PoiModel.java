@@ -12,12 +12,17 @@ public class PoiModel {
     private final DynHashFile<Poi> idFile;
     private final DynHashFile<PoiPosition> posFile;
     public PoiModel(String fileName) {
-        this.idFile = new DynHashFile<>(AppConstants.BLOCK_FACTOR, AppConstants.DATA_DIR + fileName, new Poi());
-        this.posFile = new DynHashFile<>(AppConstants.BLOCK_FACTOR, AppConstants.DATA_DIR + fileName, new PoiPosition());
+        String idFilePath = AppConstants.DATA_DIR + fileName + "_Id";
+        String posFilePath = AppConstants.DATA_DIR + fileName + "_Pos";
+
+        this.idFile = new DynHashFile<>(AppConstants.BLOCK_FACTOR, idFilePath, new Poi());
+        this.posFile = new DynHashFile<>(AppConstants.BLOCK_FACTOR, posFilePath, new PoiPosition());
 
         this.idFile.open();
         this.posFile.open();
     }
+    public DynHashFile<Poi> getIdFile() { return this.idFile; }
+    public DynHashFile<PoiPosition> getPosFile() { return this.posFile; }
 
     private PoiDto convertToDto(Poi poi) {
         // TODO: converter Poi -> PoiDto

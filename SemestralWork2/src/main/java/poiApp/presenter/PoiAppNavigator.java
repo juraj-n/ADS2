@@ -2,7 +2,7 @@ package poiApp.presenter;
 
 import poiApp.AppConstants;
 import poiApp.model.PoiModel;
-import poiApp.view.PoiAppWindow;
+import poiApp.view.windows.PoiAppWindow;
 
 import javax.swing.*;
 import java.io.IOException;

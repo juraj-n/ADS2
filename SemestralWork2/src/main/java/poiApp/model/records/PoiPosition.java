@@ -7,7 +7,9 @@ import java.io.*;
 import java.nio.ByteBuffer;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
+import java.util.Arrays;
 import java.util.BitSet;
+import java.util.List;
 
 public class PoiPosition implements Record<PoiPosition> {
     private int poiCount = 0;
@@ -19,9 +21,13 @@ public class PoiPosition implements Record<PoiPosition> {
     public PoiPosition() {
         this.id = new long[AppConstants.EQUAL_POS_COUNT];
         this.name = new String[AppConstants.EQUAL_POS_COUNT];
+        Arrays.fill(this.name, "");
         this.desc = new String[AppConstants.EQUAL_POS_COUNT];
-        this.createdAt = new LocalDateTime[] {LocalDateTime.now(), LocalDateTime.now()};
-        this.updatedAt = new LocalDateTime[] {LocalDateTime.now(), LocalDateTime.now()};
+        Arrays.fill(this.desc, "");
+        this.createdAt = new LocalDateTime[AppConstants.EQUAL_POS_COUNT];
+        Arrays.fill(this.createdAt, LocalDateTime.now());
+        this.updatedAt = new LocalDateTime[AppConstants.EQUAL_POS_COUNT];
+        Arrays.fill(this.updatedAt, LocalDateTime.now());
     }
     public PoiPosition(double lat, double lon) {
         this();
@@ -42,7 +48,7 @@ public class PoiPosition implements Record<PoiPosition> {
         this.name[this.poiCount] = name;
         this.desc[this.poiCount] = desc;
         this.createdAt[this.poiCount] = dateTime;
-        this.createdAt[this.poiCount] = dateTime;
+        this.updatedAt[this.poiCount] = dateTime;
 
         this.poiCount++;
     }
@@ -51,11 +57,12 @@ public class PoiPosition implements Record<PoiPosition> {
 
     @Override
     public boolean isEqualTo(PoiPosition other) {
-        return this.lat == other.getLatitude() && this.lat == other.getLongitude();
+        return this.lat == other.getLatitude() && this.lon == other.getLongitude();
     }
     @Override
     public int getSize() {
-        return AppConstants.EQUAL_POS_COUNT * Long.BYTES +                                  // IDs
+        return Integer.BYTES +                                                              // Poi Count
+                AppConstants.EQUAL_POS_COUNT * Long.BYTES +                                 // IDs
                 AppConstants.EQUAL_POS_COUNT * Character.BYTES * AppConstants.NAME_LENGTH + // Names
                 AppConstants.EQUAL_POS_COUNT * Character.BYTES * AppConstants.DESC_LENGTH + // Descriptions
                 Integer.BYTES +                                                             // Latitude * 100_000
@@ -124,7 +131,7 @@ public class PoiPosition implements Record<PoiPosition> {
             this.lon = inStream.readInt() / 100_000.0;
 
             for (int i = 0; i < AppConstants.EQUAL_POS_COUNT; i++) {
-                this.id[i] = inStream.readInt();
+                this.id[i] = inStream.readLong();
 
                 StringBuilder sb = new StringBuilder();
                 for (int j = 0; j < AppConstants.NAME_LENGTH; j++) {
@@ -156,12 +163,11 @@ public class PoiPosition implements Record<PoiPosition> {
                 .append(System.lineSeparator());
 
         for (int i = 0; i < this.poiCount; i++) {
-            sb.append("  [").append(i).append("] ID: ").append(this.id[i])
+            sb.append("    [").append(i).append("] ID: ").append(this.id[i])
                     .append(", Name: ").append(this.name[i])
                     .append(", Desc: ").append(this.desc[i])
                     .append(", CreatedAt: ").append(this.createdAt[i])
-                    .append(", UpdatedAt: ").append(this.updatedAt[i])
-                    .append(System.lineSeparator());
+                    .append(", UpdatedAt: ").append(this.updatedAt[i]);
         }
         return sb.toString();
     }

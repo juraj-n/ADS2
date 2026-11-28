@@ -1,4 +1,4 @@
-package poiApp.view;
+package poiApp.view.windows;
 
 import javax.swing.*;
 import java.awt.*;

@@ -7,6 +7,7 @@ import poiApp.model.PoiModel;
 import poiApp.model.records.PoiPosition;
 import poiApp.view.dialogs.*;
 import poiApp.view.views.MainView;
+import poiApp.view.windows.PrintFileWindow;
 
 import javax.swing.*;
 import java.io.BufferedWriter;
@@ -267,7 +268,9 @@ public class MainPresenter {
 
 
     private void onPrintFileBtn() {
-        this.updateMainbar();
+       PrintFileWindow printFileWindow = new PrintFileWindow(this.navigator.getFrame());
+        printFileWindow.setContent(this.model.getIdFile().printFile(), this.model.getPosFile().printFile());
+        printFileWindow.show();
     }
 
 

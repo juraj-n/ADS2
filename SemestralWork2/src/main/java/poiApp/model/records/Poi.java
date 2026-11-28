@@ -15,6 +15,11 @@ public class Poi implements Record<Poi> {
     private LocalDateTime createdAt, updatedAt;
 
     public Poi() {
+        this.id = -1;
+        this.name = "";
+        this.desc = "";
+        this.lat = -500;
+        this.lon = -500;
         this.createdAt = LocalDateTime.now();
         this.updatedAt = LocalDateTime.now();
     }
