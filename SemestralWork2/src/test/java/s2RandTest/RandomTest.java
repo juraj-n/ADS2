@@ -89,4 +89,21 @@ public class RandomTest {
             assertNull(found, "Deleted has been found!");
         }
     }
+
+    @Test
+    public void testDuplicateKeyInsert() {
+        DynHashFile<TestRecord> file = new DynHashFile<>(TestConstants.BLOCK_FACTOR, "duplFile", new TestRecord());
+        file.open();
+
+        TestRecord rec = new TestRecord();
+        rec.id = 4;
+        rec.name = "" + generator.nextInt();
+
+        if (file.insert(rec))
+            System.out.println("TestRecord with ID: 4 & BitSet: {2} inserted.");
+        if (file.insert(rec))
+            System.out.println("Second TestRecord with ID: 4 & BitSet: {2} inserted.");
+
+        file.close();
+    }
 }

@@ -202,6 +202,14 @@ public class DynHashFile<T extends Record<T>> {
         }
         ExternalNode<T> external = (ExternalNode<T>) current;
 
+        // Reject duplicate hashes
+        if (external.getBlockIndex() != -1) {
+            for (T rec : this.readBlock(external.getBlockIndex()).getRecords()) {
+                if (rec.getHash().equals(hash))
+                    return false;
+            }
+        }
+
         // External does not point to block
         if (external.getBlockIndex() == -1) {
             int blockIndex = this.allocateBlock();
