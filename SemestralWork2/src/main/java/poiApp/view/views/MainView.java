@@ -82,7 +82,10 @@ public class MainView {
                     dto.getCreatedAt().format(format),
                     dto.getUpdatedAt().format(format)
             };
-            JPanel row = this.createRow(values, createButtons(dto, onEditBtn));
+            JButton editBtn = new JButton("✎");
+            editBtn.addActionListener(e -> onEditBtn.accept(dto));
+
+            JPanel row = this.createRow(values, editBtn);
             row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 50));
             this.poiPanel.add(row);
         }
@@ -90,7 +93,7 @@ public class MainView {
         this.poiPanel.revalidate();
         this.poiPanel.repaint();
     }
-    private JPanel createRow(String[] values, JComponent btns) {
+    private JPanel createRow(String[] values, JButton btn) {
         JPanel row = new JPanel(new BorderLayout());
         String[] headerValues = new String[]{"Id", "Názov", "Popis", "Geo. Šírka", "Geo. Dĺžka", "Vytvorené", "Upravené"};
 
@@ -114,19 +117,9 @@ public class MainView {
         }
 
         row.add(cells, BorderLayout.CENTER);
-        row.add(btns, BorderLayout.EAST);
+        row.add(btn, BorderLayout.EAST);
 
         return row;
-    }
-    private JPanel createButtons(PoiDto poi, Consumer<PoiDto> onEdit) {
-        // TODO: change to only contain one Button not whole Panel -> changed from Delete btn
-        JButton editBtn = new JButton("✎");
-        editBtn.addActionListener(e -> onEdit.accept(poi));
-
-        JPanel buttons = new JPanel(new GridLayout(2, 0));
-        buttons.add(editBtn);
-
-        return buttons;
     }
 
 
