@@ -10,8 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class RandomTest {
     private final long seed = System.nanoTime();
@@ -95,14 +94,16 @@ public class RandomTest {
         DynHashFile<TestRecord> file = new DynHashFile<>(TestConstants.BLOCK_FACTOR, "duplFile", new TestRecord());
         file.open();
 
-        TestRecord rec = new TestRecord();
-        rec.id = 4;
-        rec.name = "" + generator.nextInt();
+        TestRecord rec1 = new TestRecord();
+        rec1.id = 4;
+        rec1.name = "" + generator.nextInt();
 
-        if (file.insert(rec))
-            System.out.println("TestRecord with ID: 4 & BitSet: {2} inserted.");
-        if (file.insert(rec))
-            System.out.println("Second TestRecord with ID: 4 & BitSet: {2} inserted.");
+        TestRecord rec2 = new TestRecord();
+        rec2.id = 4;
+        rec2.name = "" + generator.nextInt();
+
+        assertTrue(file.insert(rec1));
+        assertFalse(file.insert(rec2));
 
         file.close();
     }
