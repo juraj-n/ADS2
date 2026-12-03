@@ -33,20 +33,24 @@ public class RandomTest {
         int insertCount = 0;
         int findCount = 0;
         int deleteCount = 0;
+        int updateCount = 0;
 
         List<TestRecord> inserted = new ArrayList<>();
         for (int i = 0; i < TestConstants.NUMBER_OF_OPERATIONS; i++) {
 
             double prob = generator.nextDouble(100);
-            if (prob < 33.3) {
+            if (prob < 25.0) {
                 insertCount++;
-                this.insertRandomKeys(this.dynHashFile, inserted);
-            } else if (prob < 66.6) {
+                this.insertRandomRecord(this.dynHashFile, inserted);
+            } else if (prob < 50.0) {
                 findCount++;
-                this.findRandomKeys(this.dynHashFile, inserted);
-            } else {
+                this.findRandomRecord(this.dynHashFile, inserted);
+            } else if (prob < 75.0) {
                 deleteCount++;
-                this.deleteRandomKey(this.dynHashFile, inserted);
+                this.deleteRandomRecord(this.dynHashFile, inserted);
+            } else {
+                updateCount++;
+                this.updateRandomRecord(this.dynHashFile, inserted);
             }
         }
 
@@ -56,9 +60,10 @@ public class RandomTest {
         System.out.println("[INSERT] " + insertCount);
         System.out.println("[ FIND ] " + findCount);
         System.out.println("[DELETE] " + deleteCount);
+        System.out.println("[UPDATE] " + updateCount);
     }
 
-    private void insertRandomKeys(DynHashFile<TestRecord> file, List<TestRecord> inserted) {
+    private void insertRandomRecord(DynHashFile<TestRecord> file, List<TestRecord> inserted) {
         TestRecord tr = new TestRecord();
         tr.id = generator.nextInt();
         tr.name = "" + generator.nextInt();
@@ -66,7 +71,7 @@ public class RandomTest {
         if (file.insert(tr))
             inserted.add(tr);
     }
-    private void findRandomKeys(DynHashFile<TestRecord> file, List<TestRecord> inserted) {
+    private void findRandomRecord(DynHashFile<TestRecord> file, List<TestRecord> inserted) {
         if (!inserted.isEmpty()) {
             TestRecord expected = inserted.get(generator.nextInt(inserted.size()));
 
@@ -77,7 +82,7 @@ public class RandomTest {
             assertTrue(found.isEqualTo(expected), "Found is not equal to expected!");
         }
     }
-    private void deleteRandomKey(DynHashFile<TestRecord> file, List<TestRecord> inserted) {
+    private void deleteRandomRecord(DynHashFile<TestRecord> file, List<TestRecord> inserted) {
         if (!inserted.isEmpty()) {
             TestRecord toDelete = inserted.get(generator.nextInt(inserted.size()));
             if (file.delete(toDelete))
@@ -88,9 +93,27 @@ public class RandomTest {
             assertNull(found, "Deleted has been found!");
         }
     }
+    private void updateRandomRecord(DynHashFile<TestRecord> file, List<TestRecord> inserted) {
+        if (!inserted.isEmpty()) {
+            int index = generator.nextInt(inserted.size());
+            String newName = "U-" + generator.nextInt();
+
+            TestRecord original = inserted.get(index);
+            TestRecord updated = new TestRecord(original.id, newName);
+
+            boolean isUpdated = file.update(updated);
+            assertTrue(isUpdated, "Update did not succeed for existing item!");
+
+            inserted.set(index, updated);
+
+            TestRecord found = file.find(updated);
+            assertNotNull(found, "Updated was not found!");
+            assertEquals(newName, found.name, "Item was not updated!");
+        }
+    }
 
     @Test
-    public void testDuplicateKeyInsert() {
+    public void testDuplicateRecordInsert() {
         DynHashFile<TestRecord> file = new DynHashFile<>(TestConstants.BLOCK_FACTOR, "duplFile", new TestRecord());
         file.open();
 

@@ -13,10 +13,14 @@ public class TestRecord implements Record<TestRecord> {
         this.id = -1;
         this.name = "";
     }
+    public TestRecord(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
 
     @Override
     public boolean isEqualTo(TestRecord other) {
-        return this.id == other.id && this.name.equals(other.name);
+        return this.id == other.id;
     }
     @Override
     public int getSize() {
