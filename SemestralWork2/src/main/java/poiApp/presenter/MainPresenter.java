@@ -84,34 +84,38 @@ public class MainPresenter {
             return;
         }
 
-        Poi poi = this.model.find(dto.getId());
-        this.model.delete(poi.getId());
-        Poi updatedPoi = new Poi();
-        updatedPoi.setId(poi.getId());
-        updatedPoi.setName(poi.getName());
-        updatedPoi.setDesc(poi.getDesc());
-        updatedPoi.setLatitude(poi.getLatitude());
-        updatedPoi.setLongitude(poi.getLongitude());
-        updatedPoi.setCreatedAt(poi.getCreatedAt());
-        updatedPoi.setUpdatedAt(LocalDateTime.now());
-        this.model.insert(updatedPoi);
+        LocalDateTime now = LocalDateTime.now();
 
-        PoiPosition poiPos = this.model.find(dto.getLatitude(), dto.getLongitude());
-        this.model.delete(poiPos.getLatitude(), poiPos.getLongitude());
-        PoiPosition updatedPoiPos = new PoiPosition(poiPos.getLatitude(), poiPos.getLongitude());
-        for (int i = 0; i < poiPos.getPoiCount(); i++) {
-            boolean edited = poiPos.getId(i) == poi.getId();
+        Poi poi = this.model.find(dto.getId());
+        PoiPosition posPoi = this.model.find(dto.getLatitude(), dto.getLongitude());
+        if (poi == null || posPoi == null) {
+            dialog.showError("Nepodarilo sa upraviť POI!");
+            return;
+        }
+
+        poi.setName(name);
+        poi.setDesc(desc);
+        poi.setUpdatedAt(now);
+
+        PoiPosition updatedPoiPos = new PoiPosition(posPoi.getLatitude(), posPoi.getLongitude());
+        for (int i = 0; i < posPoi.getPoiCount(); i++) {
+            boolean edited = posPoi.getId(i) == poi.getId();
             updatedPoiPos.insert(
-                    poiPos.getId(i),
-                    edited ? name : poiPos.getName(i),
-                    edited ? desc : poiPos.getDesc(i),
-                    poiPos.getCreatedAt(i),
-                    edited ? LocalDateTime.now() : poiPos.getUpdatedAt(i)
+                    posPoi.getId(i),
+                    edited ? name : posPoi.getName(i),
+                    edited ? desc : posPoi.getDesc(i),
+                    posPoi.getCreatedAt(i),
+                    now
             );
         }
-        this.model.insert(updatedPoiPos);
 
-        this.currentDtos = this.model.convertToDtos(updatedPoiPos);
+        if (!this.model.update(poi) || !this.model.update(updatedPoiPos)) {
+            dialog.showError("Nepodarilo sa upraviť POI!");
+            return;
+        }
+
+        PoiDto updated = this.model.convertToDtos(poi).getFirst();
+        this.currentDtos.replaceAll(d -> d.getId() == updated.getId() ? updated : d);
 
         dialog.close();
         this.updateMainbar();

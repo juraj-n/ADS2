@@ -145,6 +145,15 @@ public class PoiModel {
 
 
     /**
+     * Updates the Poi item.
+     *
+     * @param updated an updated Poi to replace the old one
+     * @return TRUE if the Poi was updated, FALSE otherwise
+     * */
+    public boolean update(Poi updated) {
+        return this.idFile.update(updated);
+    }
+    /**
      * Updates the PoiPosition item.
      *
      * @param updated an updated PoiPosition to replace the old one
