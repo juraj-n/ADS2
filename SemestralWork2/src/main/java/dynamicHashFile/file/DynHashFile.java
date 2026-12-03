@@ -202,14 +202,6 @@ public class DynHashFile<T extends Record<T>> {
         }
         ExternalNode<T> external = (ExternalNode<T>) current;
 
-        // Reject duplicate hashes
-        if (external.getBlockIndex() != -1) {
-            for (T rec : this.readBlock(external.getBlockIndex()).getRecords()) {
-                if (rec.getHash().equals(hash))
-                    return false;
-            }
-        }
-
         // External does not point to block
         if (external.getBlockIndex() == -1) {
             int blockIndex = this.allocateBlock();
@@ -219,9 +211,19 @@ public class DynHashFile<T extends Record<T>> {
 
             return true;
         }
+
+        Block<T> block = this.readBlock(external.getBlockIndex());
+
+        // Reject duplicate hashes
+        if (external.getBlockIndex() != -1) {
+            for (T rec : block.getRecords()) {
+                if (rec.getHash().equals(hash))
+                    return false;
+            }
+        }
+
         // Block is not full
         if (external.getCount() < this._blockFactor) {
-            Block<T> block = this.readBlock(external.getBlockIndex());
             block.addRecords(List.of(record));
 
             this.writeBlock(external.getBlockIndex(), block.getRecords());
@@ -230,7 +232,7 @@ public class DynHashFile<T extends Record<T>> {
             return true;
         }
         // Block is full
-        List<T> allRecords = new ArrayList<>(this.readBlock(external.getBlockIndex()).getRecords());
+        List<T> allRecords = new ArrayList<>(block.getRecords());
         allRecords.add(record);
 
         int oldBlockIndex = external.getBlockIndex();
