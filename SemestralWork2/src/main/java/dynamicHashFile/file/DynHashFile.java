@@ -353,6 +353,33 @@ public class DynHashFile<T extends Record<T>> {
 
         return true;
     }
+    public boolean update(T newRecord) {
+        BitSet hash = newRecord.getHash();
+
+        IndexNode<T> current = this._root;
+        int depth = 0;
+        while (current instanceof InternalNode<T> internal) {
+            current = hash.get(depth) ? internal.getRightSon() : internal.getLeftSon();
+            depth++;
+        }
+        ExternalNode<T> external = (ExternalNode<T>) current;
+
+        if (external.getBlockIndex() == -1) {
+            return false;
+        }
+
+        List<T> records = this.readBlock(external.getBlockIndex()).getRecords();
+        for (int i = 0; i < records.size(); i++) {
+            if (records.get(i).isEqualTo(newRecord)) {
+                records.set(i, newRecord);
+                this.writeBlock(external.getBlockIndex(), records);
+
+                return true;
+            }
+        }
+
+        return false;
+    }
 
 
     private int allocateBlock() {
