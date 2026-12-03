@@ -378,20 +378,7 @@ public class MainPresenter {
             for (int i = 0; i < maxId; i++) {
                 Poi poi = this.model.find(i);
                 if (poi != null) {
-                    // TODO: add toCsv method to records
-                    bw.write(String.valueOf(poi.getId()));
-                    bw.write(";");
-                    bw.write(poi.getName());
-                    bw.write(";");
-                    bw.write(poi.getDesc());
-                    bw.write(";");
-                    bw.write(String.valueOf(poi.getLatitude()));
-                    bw.write(";");
-                    bw.write(String.valueOf(poi.getLongitude()));
-                    bw.write(";");
-                    bw.write(String.valueOf(poi.getCreatedAt()));
-                    bw.write(String.valueOf(poi.getUpdatedAt()));
-                    bw.newLine();
+                    bw.write(poi.toCsv());
                 }
             }
             success = true;

@@ -120,6 +120,11 @@ public class Poi implements Record<Poi> {
                 + ", CreatedAt: " + this.createdAt
                 + ", UpdatedAt: " + this.updatedAt;
     }
+    public String toCsv() {
+        return String.format("%d;%s;%s;%.5f;%.5f;%s;%s%n",
+                this.id, this.name, this.desc, this.lat, this.lon,
+                this.createdAt, this.updatedAt);
+    }
 
 
     public long getId() { return this.id; }
