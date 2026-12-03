@@ -10,11 +10,20 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
+/**
+ * Class provides static utility methods for managing evidence files, CSVs and IDs in the application.
+ *
+ * @author Juraj Nižnanský
+ * */
 public class PoiMiscMethods {
     public static String currentEvd;
+    /**
+     * Retrieves the list of all saved evidence names from the evidence registry file.
+     *
+     * @return List<String> the list of saved evidence names, empty list when none are saved
+     * */
     public static List<String> listEvidenceFiles() {
         File savedFiles = new File(AppConstants.SAVED_EVIDENCES_FILE);
 
@@ -32,6 +41,12 @@ public class PoiMiscMethods {
             return List.of();
         }
     }
+    /**
+     * Delets existing metadata and data files based on the name.
+     *
+     * @param evdName the name of the evidence which files are to be deleted
+     * @throws RuntimeException if an error occurs during file deletion
+     * */
     public static void deleteOldEvd(String evdName) {
         String pathId = AppConstants.DATA_DIR + evdName + "_Id";
         String pathPos = AppConstants.DATA_DIR + evdName + "_Pos";
@@ -45,6 +60,12 @@ public class PoiMiscMethods {
             throw new RuntimeException(ioex);
         }
     }
+    /**
+     * Loads POI records from the CSV file into the model.
+     *
+     * @param model the instance to load data into
+     * @throws IllegalStateException if an error occurs or too many POIs have the same coordinates
+     * */
     public static void loadFromCsv(PoiModel model) {
         String csvPath = AppConstants.DATA_DIR + currentEvd + ".csv";
         try (BufferedReader br = new BufferedReader(new FileReader(csvPath))) {
@@ -87,6 +108,13 @@ public class PoiMiscMethods {
             throw new IllegalStateException("Error loading from CSV. ", ioex);
         }
     }
+    /**
+     * Registers a new evidence entry with an ID initialized to 0 if it does not exist.
+     *
+     * @param evdName the name of the new evidence to create
+     * @return TRUE if the evidence was created, FALSE otherwise
+     * @throws IllegalStateException if an error occurs while accessing the registry file
+     * */
     public static boolean createNewEvidence(String evdName) {
         try {
             if (Files.exists(Path.of(AppConstants.SAVED_EVIDENCES_FILE))) {
@@ -111,7 +139,12 @@ public class PoiMiscMethods {
             throw new IllegalStateException("Error creating new evidence. ", ioex);
         }
     }
-    public static void appendCsvFile() {
+    /**
+     * Appends the current evidence's CSV filename to the saved evidences.
+     *
+     * @throws IllegalStateException if an error occurs during writing
+     * */
+    public static void appendCsvFileName() {
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(AppConstants.SAVED_EVIDENCES_FILE, true))) {
             bw.write(currentEvd + ".csv");
             bw.newLine();
@@ -119,6 +152,12 @@ public class PoiMiscMethods {
             throw new IllegalStateException("Error appending CSV. ", ioex);
         }
     }
+    /**
+     * Retrieves and increments the next unique ID for the currently active evidence.
+     *
+     * @return LONG the next available ID
+     * @throws IllegalStateException if the evidence is not found in registry or an error occurs
+     * */
     public static long getNextId() {
         try {
             long id = -1;

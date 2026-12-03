@@ -10,6 +10,12 @@ import java.util.BitSet;
 import java.util.LinkedList;
 import java.util.List;
 
+/**
+ * Class represent Dynamic Hash File data structure backed by a binary trie index.
+ *
+ * @param <T> the type of record stored in the file.
+ * @author Juraj Nižnanský
+ * */
 public class DynHashFile<T extends Record<T>> {
     private IndexNode<T> _root;
     private RandomAccessFile _file;
@@ -27,6 +33,11 @@ public class DynHashFile<T extends Record<T>> {
         this._root = new ExternalNode<>();
     }
 
+    /**
+     * Opens the file and loads the existing metadata if possible or initializes an empty structure.
+     *
+     * @throws IllegalStateException if an error occurs during opening the file
+     * */
     public void open() {
         File meta = new File(this._fileName + ".meta");
         File data = new File(this._fileName + ".data");
@@ -112,6 +123,11 @@ public class DynHashFile<T extends Record<T>> {
         }
     }
 
+    /**
+     * Closes the file and saves the index trie and other metadata into separate file.
+     *
+     * @throws IllegalStateException if an error occurs during writing the metadata file
+     * */
     public void close() {
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(this._fileName + ".meta"))) {
             bw.write(this._blockFactor + "\n");
@@ -190,6 +206,12 @@ public class DynHashFile<T extends Record<T>> {
     }
 
 
+    /**
+     * Inserts a new record into the file, splitting the blocks and extending the index trie when needed.
+     *
+     * @param record the record to insert
+     * @return TRUE if the record was inserted, FALSE otherwise
+     * */
     public boolean insert(T record) {
         BitSet hash = record.getHash();
 
@@ -274,6 +296,12 @@ public class DynHashFile<T extends Record<T>> {
             return true;
         }
     }
+    /**
+     * Searches for and returns a record mathing the give 'key'.
+     *
+     * @param key a record instance determining the search
+     * @return T the matching record if found, NULL otherwise
+     * */
     public T find(T key) {
         BitSet hash = key.getHash();
 
@@ -299,6 +327,12 @@ public class DynHashFile<T extends Record<T>> {
 
         return null;
     }
+    /**
+     * Deletes the specified record from the file and merges its siblings if needed.
+     *
+     * @param record the record to be deleted
+     * @return TRUE if the record was deleted, FALSE otherwise
+     * */
     public boolean delete(T record) {
         BitSet hash = record.getHash();
 
@@ -353,8 +387,14 @@ public class DynHashFile<T extends Record<T>> {
 
         return true;
     }
-    public boolean update(T newRecord) {
-        BitSet hash = newRecord.getHash();
+    /**
+     * Replaces the existing record with the updated one based on its hash.
+     *
+     * @param updatedRecord the updated record to replace old record
+     * @return TRUE if the record was updated, FALSE otherwise
+     * */
+    public boolean update(T updatedRecord) {
+        BitSet hash = updatedRecord.getHash();
 
         IndexNode<T> current = this._root;
         int depth = 0;
@@ -370,8 +410,8 @@ public class DynHashFile<T extends Record<T>> {
 
         List<T> records = this.readBlock(external.getBlockIndex()).getRecords();
         for (int i = 0; i < records.size(); i++) {
-            if (records.get(i).isEqualTo(newRecord)) {
-                records.set(i, newRecord);
+            if (records.get(i).isEqualTo(updatedRecord)) {
+                records.set(i, updatedRecord);
                 this.writeBlock(external.getBlockIndex(), records);
 
                 return true;
@@ -381,13 +421,18 @@ public class DynHashFile<T extends Record<T>> {
         return false;
     }
 
-
+    /**
+     * Allocates free block index.
+     * */
     private int allocateBlock() {
         if (this._freeBlocks.isEmpty())
             return this._blockCount++;
         else
             return this._freeBlocks.pop();
     }
+    /**
+     * Frees the block indexes whiel possible and shrinks the file size.
+     * */
     private void freeBlock(int index) {
         this._freeBlocks.push(index);
 
@@ -404,7 +449,9 @@ public class DynHashFile<T extends Record<T>> {
         }
     }
 
-
+    /**
+     * Writes the list of records into the file to the specified index.
+     * */
     private void writeBlock(int index, List<T> records) {
         Block<T> block = new Block<>(this._blockFactor, this._prototype);
         block.addRecords(records);
@@ -417,6 +464,9 @@ public class DynHashFile<T extends Record<T>> {
             throw new IllegalStateException("Error writing block to file. ", ioex);
         }
     }
+    /**
+     * Reads the block from the file at specified index.
+     * */
     private Block<T> readBlock(int index) {
         Block<T> block = new Block<>(this._blockFactor, this._prototype);
 

@@ -1,16 +1,16 @@
 package poiApp.presenter;
 
-import poiApp.AppConstants;
 import poiApp.view.dialogs.NewEvidenceDialog;
 import poiApp.view.views.SelectFileView;
 
 import javax.swing.*;
-import java.awt.event.ActionEvent;
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
 import java.util.List;
 
+/**
+ * Presenter that manages user interactions when seleting / creating an evidence.
+ *
+ * @author Juraj Nižnanský
+ * */
 public class SelectFilePresenter {
     private final PoiAppNavigator navigator;
     private final SelectFileView view = new SelectFileView();

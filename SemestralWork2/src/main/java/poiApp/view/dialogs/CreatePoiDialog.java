@@ -3,6 +3,11 @@ package poiApp.view.dialogs;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * Modal dialog form for creating new POI.
+ *
+ * @author Juraj Nižnanský
+ * */
 public class CreatePoiDialog extends FormDialog {
     private final JTextField nameField = new JTextField(20);
     private final JTextField descField = new JTextField(50);

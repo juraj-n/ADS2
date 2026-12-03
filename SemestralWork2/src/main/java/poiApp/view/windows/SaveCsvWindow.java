@@ -1,10 +1,12 @@
 package poiApp.view.windows;
 
-import poiApp.view.dialogs.FormDialog;
-
 import javax.swing.*;
-import java.awt.*;
 
+/**
+ * Class represents the window with an information whether the CSV file was saved or not.
+ *
+ * @author Juraj Nižnanský
+ * */
 public class SaveCsvWindow {
     public SaveCsvWindow(JFrame frame, boolean saved) {
         if (saved) {

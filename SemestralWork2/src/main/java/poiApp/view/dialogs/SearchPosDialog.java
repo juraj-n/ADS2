@@ -3,6 +3,11 @@ package poiApp.view.dialogs;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * Modal dialog form for searching POIs by the coordinates.
+ *
+ * @author Juraj Nižnanský
+ * */
 public class SearchPosDialog extends FormDialog {
     private final JTextField latField = new JTextField(10);
     private final JTextField lonField = new JTextField(10);

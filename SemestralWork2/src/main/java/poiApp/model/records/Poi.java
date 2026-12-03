@@ -9,6 +9,11 @@ import java.time.ZoneOffset;
 import java.util.BitSet;
 import java.util.Locale;
 
+/**
+ * Class represents an implementation of Record - POI; indexed by its unique ID in the Dynamic Hash File.
+ *
+ * @author Juraj Nižnanský
+ * */
 public class Poi implements Record<Poi> {
     private long id;
     private String name, desc;

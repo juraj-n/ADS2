@@ -4,6 +4,12 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Class represents a fixed-capacity data block containg serialized records in a Dynamic Hash File.
+ *
+ * @param <T> the type of record stored
+ * @author Juraj Nižnanský
+ * */
 public class Block<T extends Record<T>> {
     private final int _blockFactor;
     private int _validCount = 0;

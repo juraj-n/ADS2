@@ -11,6 +11,11 @@ import java.util.Arrays;
 import java.util.BitSet;
 import java.util.List;
 
+/**
+ * Class represents an implementation of Record - grouping the POIs that share the same coordinates.
+ *
+ * @author Juraj Nižnanský
+ * */
 public class PoiPosition implements Record<PoiPosition> {
     private int poiCount = 0;
     private double lat, lon;
@@ -43,6 +48,9 @@ public class PoiPosition implements Record<PoiPosition> {
     }
 
     public boolean isFull() { return this.poiCount >= AppConstants.EQUAL_POS_COUNT; }
+    /**
+     * Appends a new POI to this geographic position.
+     * */
     public void insert(long id, String name, String desc, LocalDateTime crAt, LocalDateTime upAt) {
         this.id[this.poiCount] = id;
         this.name[this.poiCount] = name;
@@ -52,6 +60,9 @@ public class PoiPosition implements Record<PoiPosition> {
 
         this.poiCount++;
     }
+    /**
+     * Removes the POI based on its ID and shifts remaining entries.
+     * */
     public void remove(long id) {
         int index = -1;
         for (int i = 0; i < this.poiCount; i++) {

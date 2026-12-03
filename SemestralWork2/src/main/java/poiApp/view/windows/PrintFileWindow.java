@@ -3,6 +3,11 @@ package poiApp.view.windows;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * Class represents the print file window where the contents of the Dynamic Hash Files are shown.
+ *
+ * @author Juraj Nižnanský
+ * */
 public class PrintFileWindow {
     private final JDialog window = new JDialog();
     private final JTextArea leftArea = new JTextArea();

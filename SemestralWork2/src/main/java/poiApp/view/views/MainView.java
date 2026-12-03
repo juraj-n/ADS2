@@ -8,6 +8,11 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.function.Consumer;
 
+/**
+ * View (Swing) where user manages current evidence.
+ *
+ * @author Juraj Nižnanský
+ * */
 public class MainView {
     private final JPanel view = new JPanel(new BorderLayout());
     private final JPanel mainbar, topbar;
@@ -35,6 +40,9 @@ public class MainView {
     public JPanel getView() {
         return this.view;
     }
+    /**
+     * Topbar components of the Main View.
+     * */
     private void topbarSetUp() {
         this.searchPosBtn = new JButton("Hľadať Pozíciu");
         this.createNewBtn = new JButton("Vytvoriť POI");
@@ -61,13 +69,21 @@ public class MainView {
 
         this.topbar.add(btns);
     }
+    /**
+     * Mainbar components of the Main View.
+     * */
     private void mainbarSetUp() {
         JScrollPane scrollPane = new JScrollPane(this.poiPanel);
 
         this.mainbar.add(scrollPane);
     }
 
-
+    /**
+     * Creates the list of current DTOs with Edit button.
+     *
+     * @param dtos current DTOs to be shown
+     * @param onEditBtn functional callback invoked when the corresponding DTO is clicked
+     * */
     public void setPois(List<PoiDto> dtos, Consumer<PoiDto> onEditBtn) {
         this.poiPanel.removeAll();
         DateTimeFormatter format = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm:ss");

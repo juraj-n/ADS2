@@ -3,6 +3,11 @@ package poiApp.view.dialogs;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * Modal dialog form for searching or deleting POI by ID.
+ *
+ * @author Juraj Nižnanský
+ * */
 public class IdDialog extends FormDialog {
     private final JTextField idField = new JTextField(20);
 

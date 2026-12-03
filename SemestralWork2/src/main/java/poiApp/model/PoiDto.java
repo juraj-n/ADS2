@@ -2,6 +2,11 @@ package poiApp.model;
 
 import java.time.LocalDateTime;
 
+/**
+ * Class represents a DTO that is shown in the Main View.
+ *
+ * @author Juraj Nižnanský
+ * */
 public class PoiDto {
     private long id;
     private String name, desc;

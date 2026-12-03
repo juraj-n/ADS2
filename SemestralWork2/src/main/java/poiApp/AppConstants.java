@@ -1,5 +1,10 @@
 package poiApp;
 
+/**
+ * Class represents various constants used in the POI Manager App.
+ *
+ * @author Juraj Nižnanský
+ * */
 public class AppConstants {
     public static final int BLOCK_FACTOR = 4; // Block factor of the Dynamic Hash Files
     public static final String DATA_DIR = "DATA/";

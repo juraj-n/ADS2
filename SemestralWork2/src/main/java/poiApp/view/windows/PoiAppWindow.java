@@ -23,7 +23,7 @@ public class PoiAppWindow {
     /**
      * Replaces the current content of the frame with the given panel.
      *
-     * @param content the panel to be displayed.
+     * @param content the panel to be displayed
      * */
     public void setContent(JPanel content) {
         this.frame.setContentPane(content);

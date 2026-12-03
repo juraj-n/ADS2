@@ -5,6 +5,11 @@ import java.awt.*;
 import java.util.function.Consumer;
 import java.util.List;
 
+/**
+ * View (Swing) where user selects or creates new evidences.
+ *
+ * @author Juraj Nižnanský
+ * */
 public class SelectFileView {
     private final JPanel view;
     private final JPanel filesPanel;
@@ -26,6 +31,12 @@ public class SelectFileView {
         this.view.add(content);
     }
 
+    /**
+     * Shows all the files reqistered. Adds onSelected callback for choosing the file.
+     *
+     * @param fileNames names of the registered files
+     * @param onSelected functional callback invoked when the corresponding file name is clicked
+     * */
     public void setFiles(List<String> fileNames, Consumer<String> onSelected) {
         for (String name : fileNames) {
             JPanel row = new JPanel(new BorderLayout());

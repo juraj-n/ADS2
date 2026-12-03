@@ -3,6 +3,11 @@ package poiApp.view.dialogs;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * Modal dialog form for generating number of POIs with random infromation.
+ *
+ * @author Juraj Nižnanský
+ * */
 public class GenerateDialog extends FormDialog {
     private final JTextField countField = new JTextField(10);
     public GenerateDialog(JFrame frame) {

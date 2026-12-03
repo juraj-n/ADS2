@@ -3,6 +3,11 @@ package poiApp.view.dialogs;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * Modal dialog form for creating new evidence with new name.
+ *
+ * @author Juraj Nižnanský
+ * */
 public class NewEvidenceDialog extends FormDialog {
     private final JTextField nameField = new JTextField(10);
 

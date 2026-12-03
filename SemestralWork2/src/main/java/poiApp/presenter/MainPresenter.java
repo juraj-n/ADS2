@@ -18,6 +18,11 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * Presenter that manages user interactions and validation in the main view of the application.
+ *
+ * @author Juraj Nižnanský
+ * */
 public class MainPresenter {
     private final PoiAppNavigator navigator;
     private final MainView view = new MainView();
@@ -47,6 +52,9 @@ public class MainPresenter {
     }
 
     // Mainbar Edit
+    /**
+     * When user click an EDIT button for corresponding DTO.
+     * */
     private void onEditDtoBtn(PoiDto dto) {
         EditPoiDialog dialog = new EditPoiDialog(this.navigator.getFrame(), "Upraviť POI", dto);
         dialog.getSubmitBtn().addActionListener(e -> this.onEditForm(
@@ -111,6 +119,9 @@ public class MainPresenter {
 
 
     // Topbar Buttons
+    /**
+     * When user searches saved POIs by the position (lat/lon coordinates)
+     * */
     private void onSearchPosBtn() {
         SearchPosDialog dialog = new SearchPosDialog(this.navigator.getFrame());
         dialog.getSubmitBtn().addActionListener(e -> this.onSearchPosForm(
@@ -140,7 +151,9 @@ public class MainPresenter {
         }
     }
 
-
+    /**
+     * When user creates new POI.
+     * */
     private void onCreateBtn() {
         CreatePoiDialog dialog = new CreatePoiDialog(this.navigator.getFrame());
         dialog.getSubmitBtn().addActionListener(e -> this.onCreateForm(
@@ -230,6 +243,9 @@ public class MainPresenter {
     }
 
 
+    /**
+     * When user searches saved POIs by the ID.
+     * */
     private void onSearchIdBtn() {
         IdDialog dialog = new IdDialog(this.navigator.getFrame(), "Vyhľadať podľa ID");
         dialog.getSubmitBtn().addActionListener(e -> this.onSearchIdForm(
@@ -265,6 +281,9 @@ public class MainPresenter {
     }
 
 
+    /**
+     * When user deletes saved POI by the ID.
+     * */
     private void onDeleteIdBtn() {
         IdDialog dialog = new IdDialog(this.navigator.getFrame(), "Vyradiť podľa ID");
         dialog.getSubmitBtn().addActionListener(e -> this.onDeleteIdFrom(
@@ -315,6 +334,9 @@ public class MainPresenter {
     }
 
 
+    /**
+     * When user generates the number of new POIs with random information.
+     * */
     private void onGenerateBtn() {
         GenerateDialog dialog = new GenerateDialog(this.navigator.getFrame());
         dialog.getSubmitBtn().addActionListener(e -> this.onGenerateForm(
@@ -364,18 +386,22 @@ public class MainPresenter {
         dialog.close();
     }
 
-
+    /**
+     * When user views the content of the files used for storing the POIs.
+     * */
     private void onPrintFileBtn() {
        PrintFileWindow printFileWindow = new PrintFileWindow(this.navigator.getFrame());
         printFileWindow.setContent(this.model.getIdFile().printFile(), this.model.getPosFile().printFile());
         printFileWindow.show();
     }
 
-
+    /**
+     * When user saves the evidence into CSV file.
+     * */
     private void onSaveCsvBtn() {
         boolean success;
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(AppConstants.DATA_DIR + PoiMiscMethods.currentEvd + ".csv"))) {
-            PoiMiscMethods.appendCsvFile();
+            PoiMiscMethods.appendCsvFileName();
 
             bw.write("id;name;description;lat;lon;created_at;updated_at");
             bw.newLine();
@@ -395,6 +421,9 @@ public class MainPresenter {
         SaveCsvWindow window = new SaveCsvWindow(this.navigator.getFrame(), success);
     }
 
+    /**
+     * When user saves the evidence with all it metadata and closes the evidence.
+     * */
     private void onSaveAndExitBtn() {
         this.model.save();
         this.navigator.onSaveAndExit();

@@ -5,6 +5,11 @@ import poiApp.model.PoiDto;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * Modal dialog form for editing existring POI.
+ *
+ * @author Juraj Nižnanský
+ * */
 public class EditPoiDialog extends FormDialog {
     private final JTextField nameField = new JTextField(20);
     private final JTextField descField = new JTextField(50);
