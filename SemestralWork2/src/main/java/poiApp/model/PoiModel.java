@@ -84,4 +84,8 @@ public class PoiModel {
     public boolean delete(double lat, double lon) {
         return this.posFile.delete(new PoiPosition(lat, lon));
     }
+
+    public boolean update(PoiPosition updated) {
+        return this.posFile.update(updated);
+    }
 }

@@ -199,14 +199,17 @@ public class MainPresenter {
                 dialog.showError("Na pozícii sa už nachádzajú 2 POI!");
                 return;
             }
-            if (!this.model.delete(latitude, longitude)) {
+            posPoi.insert(id, name, desc, LocalDateTime.now(), LocalDateTime.now());
+            if (!this.model.update(posPoi)) {
                 dialog.showError("Nepodarilo sa vytvoriť POI!");
                 return;
-            } else {
-                posPoi.insert(id, name, desc, LocalDateTime.now(), LocalDateTime.now());
             }
         } else {
             posPoi = new PoiPosition(latitude, longitude, id, name, desc);
+            if (!this.model.insert(posPoi)) {
+                dialog.showError("Nepodarilo sa vytvoriť POI!");
+                return;
+            }
         }
 
         Poi poi = new Poi();
@@ -217,7 +220,6 @@ public class MainPresenter {
         poi.setLongitude(longitude);
 
         this.model.insert(poi);
-        this.model.insert(posPoi);
 
         dialog.close();
     }
@@ -376,6 +378,7 @@ public class MainPresenter {
             for (int i = 0; i < maxId; i++) {
                 Poi poi = this.model.find(i);
                 if (poi != null) {
+                    // TODO: add toCsv method to records
                     bw.write(String.valueOf(poi.getId()));
                     bw.write(";");
                     bw.write(poi.getName());
