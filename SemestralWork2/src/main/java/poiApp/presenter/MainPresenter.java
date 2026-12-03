@@ -126,7 +126,12 @@ public class MainPresenter {
             double lon = Double.parseDouble(longitude);
 
             PoiPosition poiPos = this.model.find(lat, lon);
-            this.currentDtos = this.model.convertToDtos(poiPos);
+            if (poiPos != null)
+                this.currentDtos = this.model.convertToDtos(poiPos);
+            else {
+                dialog.showError("Na pozícii sa nič nenachádza!");
+                return;
+            }
 
             dialog.close();
             this.updateMainbar();
