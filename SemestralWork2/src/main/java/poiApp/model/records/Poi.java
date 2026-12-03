@@ -7,6 +7,7 @@ import java.io.*;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.BitSet;
+import java.util.Locale;
 
 public class Poi implements Record<Poi> {
     private long id;
@@ -121,7 +122,7 @@ public class Poi implements Record<Poi> {
                 + ", UpdatedAt: " + this.updatedAt;
     }
     public String toCsv() {
-        return String.format("%d;%s;%s;%.5f;%.5f;%s;%s%n",
+        return String.format(Locale.US, "%d;%s;%s;%.5f;%.5f;%s;%s%n",
                 this.id, this.name, this.desc, this.lat, this.lon,
                 this.createdAt, this.updatedAt);
     }

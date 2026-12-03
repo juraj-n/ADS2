@@ -3,6 +3,7 @@ package poiApp.presenter;
 import poiApp.AppConstants;
 import poiApp.model.records.Poi;
 import poiApp.model.PoiModel;
+import poiApp.model.records.PoiPosition;
 
 import java.io.*;
 import java.nio.file.Files;
@@ -32,13 +33,45 @@ public class PoiMiscMethods {
         }
     }
     public static void loadFromCsv(PoiModel model) {
-        // TODO: loading from CSVs
-        String pathMeta = AppConstants.DATA_DIR + currentEvd + ".meta";
-        String pathData = AppConstants.DATA_DIR + currentEvd + ".data";
-        try {
-            Files.deleteIfExists(Path.of(pathMeta));
+        String csvPath = AppConstants.DATA_DIR + currentEvd.substring(0, currentEvd.length() - 8) + ".csv";
+        try (BufferedReader br = new BufferedReader(new FileReader(csvPath))) {
+            String line;
+            line = br.readLine(); // Skip header
+            while ((line = br.readLine()) != null) {
+                String[] split = line.split(";");
+                long id = Long.parseLong(split[0]);
+                String name = split[1];
+                String desc = split[2];
+                double lat = Double.parseDouble(split[3]);
+                double lon = Double.parseDouble(split[4]);
+                LocalDateTime crAt = LocalDateTime.parse(split[5]);
+                LocalDateTime upAt = LocalDateTime.parse(split[6]);
+
+                PoiPosition posPoi = model.find(lat, lon);
+                if (posPoi != null) {
+                    if (posPoi.isFull()) {
+                        throw new IllegalStateException("Too many POIs on the same position!");
+                    }
+                    posPoi.insert(id, name, desc, crAt, upAt);
+                    model.update(posPoi);
+                } else {
+                    posPoi = new PoiPosition(lat, lon, id, name, desc);
+                    model.insert(posPoi);
+                }
+                Poi poi = new Poi();
+                poi.setId(id);
+                poi.setName(name);
+                poi.setDesc(desc);
+                poi.setLatitude(lat);
+                poi.setLongitude(lon);
+                poi.setCreatedAt(crAt);
+                poi.setUpdatedAt(upAt);
+
+                model.insert(poi);
+            }
+
         } catch (IOException ioex) {
-            throw new IllegalStateException("Error deleting old files. ", ioex);
+            throw new IllegalStateException("Error loading from CSV. ", ioex);
         }
     }
     public static boolean createNewEvidence(String evdName) {

@@ -24,7 +24,7 @@ public class PoiAppNavigator {
     }
     public void onFileChosen(String fileName) {
         if (fileName.toLowerCase().endsWith(".csv")) {
-            this.setNameOfEvd(fileName.substring(0, fileName.length() - 4));
+            this.setNameOfEvd(fileName.substring(0, fileName.length() - 4) + "_FromCsv");
             PoiMiscMethods.loadFromCsv(this.model);
         } else {
             this.setNameOfEvd(fileName);
