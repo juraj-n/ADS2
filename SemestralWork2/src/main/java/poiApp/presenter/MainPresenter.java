@@ -296,14 +296,15 @@ public class MainPresenter {
         // Find in Pos File
         PoiPosition poiPos = this.model.find(poi.getLatitude(), poi.getLongitude());
 
-        // Remove from both files
+        // Remove from ID File
         this.model.delete(poi.getId());
-        this.model.delete(poiPos.getLatitude(), poiPos.getLongitude());
 
-        // Insert back to Pos File if POI with equal position still exists
-        if (poiPos.getPoiCount() >= 1) {
-            poiPos.remove(idLong);
-            this.model.insert(poiPos);
+        // Remove from Pos File
+        poiPos.remove(idLong);
+        if (poiPos.getPoiCount() == 0) {
+            this.model.delete(poiPos.getLatitude(), poiPos.getLongitude());
+        } else {
+            this.model.update(poiPos);
         }
 
         if (this.currentDtos != null)
