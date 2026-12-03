@@ -32,8 +32,21 @@ public class PoiMiscMethods {
             return List.of();
         }
     }
+    public static void deleteOldEvd(String evdName) {
+        String pathId = AppConstants.DATA_DIR + evdName + "_Id";
+        String pathPos = AppConstants.DATA_DIR + evdName + "_Pos";
+
+        try {
+            Files.deleteIfExists(Path.of(pathId + ".meta"));
+            Files.deleteIfExists(Path.of(pathId + ".data"));
+            Files.deleteIfExists(Path.of(pathPos + ".meta"));
+            Files.deleteIfExists(Path.of(pathPos + ".data"));
+        } catch (IOException ioex) {
+            throw new RuntimeException(ioex);
+        }
+    }
     public static void loadFromCsv(PoiModel model) {
-        String csvPath = AppConstants.DATA_DIR + currentEvd.substring(0, currentEvd.length() - 8) + ".csv";
+        String csvPath = AppConstants.DATA_DIR + currentEvd + ".csv";
         try (BufferedReader br = new BufferedReader(new FileReader(csvPath))) {
             String line;
             line = br.readLine(); // Skip header
