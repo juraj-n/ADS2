@@ -105,7 +105,7 @@ public class MainPresenter {
                     edited ? name : posPoi.getName(i),
                     edited ? desc : posPoi.getDesc(i),
                     posPoi.getCreatedAt(i),
-                    now
+                    edited ? now : posPoi.getUpdatedAt(i)
             );
         }
 
@@ -215,19 +215,21 @@ public class MainPresenter {
             return;
         }
 
+        LocalDateTime now = LocalDateTime.now();
+
         PoiPosition posPoi = this.model.find(latitude, longitude);
         if (posPoi != null) {
             if (posPoi.isFull()) {
                 dialog.showError("Na pozícii sa už nachádzajú 2 POI!");
                 return;
             }
-            posPoi.insert(id, name, desc, LocalDateTime.now(), LocalDateTime.now());
+            posPoi.insert(id, name, desc, now, now);
             if (!this.model.update(posPoi)) {
                 dialog.showError("Nepodarilo sa vytvoriť POI!");
                 return;
             }
         } else {
-            posPoi = new PoiPosition(latitude, longitude, id, name, desc);
+            posPoi = new PoiPosition(latitude, longitude, id, name, desc, now, now);
             if (!this.model.insert(posPoi)) {
                 dialog.showError("Nepodarilo sa vytvoriť POI!");
                 return;
@@ -240,6 +242,8 @@ public class MainPresenter {
         poi.setDesc(desc);
         poi.setLatitude(latitude);
         poi.setLongitude(longitude);
+        poi.setCreatedAt(now);
+        poi.setUpdatedAt(now);
 
         this.model.insert(poi);
 
@@ -371,8 +375,9 @@ public class MainPresenter {
             double latitude = generator.nextLong(-9_000_000, 9_000_001) / 100_000.0;
             double longitude = generator.nextLong(-18_000_000, 18_000_001) / 100_000.0;
 
+            LocalDateTime now = LocalDateTime.now();
 
-            PoiPosition poiPos = new PoiPosition(latitude, longitude, id, name, desc);
+            PoiPosition poiPos = new PoiPosition(latitude, longitude, id, name, desc, now, now);
             if (!this.model.insert(poiPos))
                 continue;
 

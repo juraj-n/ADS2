@@ -89,7 +89,7 @@ public class PoiMiscMethods {
                     posPoi.insert(id, name, desc, crAt, upAt);
                     model.update(posPoi);
                 } else {
-                    posPoi = new PoiPosition(lat, lon, id, name, desc);
+                    posPoi = new PoiPosition(lat, lon, id, name, desc, crAt, upAt);
                     model.insert(posPoi);
                 }
                 Poi poi = new Poi();

@@ -39,11 +39,11 @@ public class PoiPosition implements Record<PoiPosition> {
         this.lat = lat;
         this.lon = lon;
     }
-    public PoiPosition(double lat, double lon, long id, String name, String desc) {
+    public PoiPosition(double lat, double lon, long id, String name, String desc, LocalDateTime crAt, LocalDateTime upAt) {
         this();
         this.lat = lat;
         this.lon = lon;
-        this.insert(id, name, desc, LocalDateTime.now(), LocalDateTime.now());
+        this.insert(id, name, desc, crAt, upAt);
 
     }
 

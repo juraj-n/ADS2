@@ -2,10 +2,15 @@ package s2RandTest;
 
 import dynamicHashFile.file.DynHashFile;
 import misc.TestRecord;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import misc.TestConstants;
 import org.junit.jupiter.api.Test;
+import poiApp.AppConstants;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -15,16 +20,18 @@ import static org.junit.jupiter.api.Assertions.*;
 public class RandomTest {
     private final long seed = System.nanoTime();
     private final Random generator = new Random(this.seed);
-    private DynHashFile<TestRecord> dynHashFile = new DynHashFile<>(TestConstants.BLOCK_FACTOR, "file", new TestRecord());
+    private DynHashFile<TestRecord> dynHashFile = new DynHashFile<>(TestConstants.BLOCK_FACTOR, TestConstants.TEST_DIR + "file", new TestRecord());
 
     @BeforeEach
-    public void consolePrint() {
+    public void consolePrint() throws IOException {
         System.out.println("************************");
         System.out.println("         [TEST]         ");
         System.out.println("************************");
         System.out.println("SEED:. . " + this.seed + "L");
         System.out.println("OPERATION COUNT: " + TestConstants.NUMBER_OF_OPERATIONS);
         System.out.println("************************");
+
+        Files.createDirectories(Path.of(TestConstants.TEST_DIR));
     }
     @Test
     public void testInsertFindDelete() {
@@ -114,7 +121,7 @@ public class RandomTest {
 
     @Test
     public void testDuplicateRecordInsert() {
-        DynHashFile<TestRecord> file = new DynHashFile<>(TestConstants.BLOCK_FACTOR, "duplFile", new TestRecord());
+        DynHashFile<TestRecord> file = new DynHashFile<>(TestConstants.BLOCK_FACTOR, TestConstants.TEST_DIR + "duplFile", new TestRecord());
         file.open();
 
         TestRecord rec1 = new TestRecord();
